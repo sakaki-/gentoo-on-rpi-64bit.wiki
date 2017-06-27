@@ -64,7 +64,7 @@ gentoo_pc ~ # gcc-config -l
  [3] x86_64-pc-linux-gnu-5.4.0 *
 
 ```
-(that's an 'ell') to see a list of your currently available compiler configurations. Your output may well vary from that shown above, but you should an entry of the form `aarch64-unknown-linux-gnu-x.y.z`: this is the new cross-gcc that has just been built (you will see other versions for your PC's native gcc also). Suppose that the version displayed was `aarch64-unknown-linux-gnu-5.4.0` (as in entry [1] in the above example) - then, to create the correct default links to it, you would issue:
+(that's an 'ell') to see a list of your currently available compiler configurations. Your output may well vary from that shown above, but you should see an entry of the form `aarch64-unknown-linux-gnu-x.y.z`: this is the new cross-gcc that has just been built (you will see other versions for your PC's native gcc also). Suppose that the version displayed was `aarch64-unknown-linux-gnu-5.4.0` (as in entry [1] in the above example) - then, to create the correct default links to it, you would issue:
 ```console
 gentoo_pc ~ # gcc-config aarch64-unknown-linux-gnu-5.4.0
 gentoo_pc ~ # source /etc/profile
