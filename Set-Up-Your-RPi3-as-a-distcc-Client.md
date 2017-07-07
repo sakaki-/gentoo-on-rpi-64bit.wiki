@@ -15,9 +15,11 @@ pi64 ~ # emerge --ask --verbose sys-devel/distcc
 
 Then, tell `distcc` where the server is; edit the file `/etc/distcc/hosts` (on the RPi3) and append the line:
 ```
-192.168.1.116,cpp,lzo
+192.168.1.116/10,cpp,lzo
 ```
 > Note - you can of course set up multiple servers here, but that's beyond the scope of this short guide; see the [`distcc` homepage](https://code.google.com/p/distcc/) for further details. Note also that with a relatively slow system like the RPi3, I would **not** recommend adding `localhost` to the hosts list. The RPi3 will fall back to local compilation where necessary in any event.
+
+> Note - the `/10` is nothing to do with the IP address (confusingly); it is the maximum number of simultaneous jobs to send to that server (here, 10). The default is 4 if unspecified. Adjust to suit your particular `distcc` server's capabilities.
 
 Next, edit the file `/etc/portage/make.conf` (on the RPi3), and append (or uncomment, if already present) the following line:
 ```
