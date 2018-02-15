@@ -37,13 +37,13 @@ auto-sync = no
 
 That's the preparation done! Now, we can use `crossdev` to build a cross-toolchain for our target architecture. As the `arm64` architecture is still somewhat experimental on Gentoo, we'll proceed using the 'testing branch' tools (i.e., more cutting edge versions of `gcc` etc., but with settings otherwise as suggested on the [Gentoo wiki](https://wiki.gentoo.org/wiki/Raspberry_Pi#crossdev)):
 ```console
-gentoo_pc ~ # crossdev -v -t aarch64-unknown-linux-gnu --genv 'USE="cxx multilib fortran -mudflap nls openmp -sanitize"'
+gentoo_pc ~ # crossdev -t aarch64-unknown-linux-gnu --genv 'USE="cxx multilib fortran -mudflap nls openmp -sanitize"'
 ```
 This may take a little time to run. Once it completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have an appropriate profile in place in your cross-environment. To do this, issue:
 ```console
 gentoo_pc ~ # cd /usr/aarch64-unknown-linux-gnu/etc/portage
 gentoo_pc portage # rm -f make.profile
-gentoo_pc portage # ln -s /usr/portage/profiles/default/linux/arm64/13.0/desktop make.profile
+gentoo_pc portage # ln -s /usr/portage/profiles/default/linux/arm64/17.0/desktop make.profile
 ```
 and you're done!
 
