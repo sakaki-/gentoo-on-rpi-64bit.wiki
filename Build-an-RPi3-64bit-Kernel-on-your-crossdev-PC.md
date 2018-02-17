@@ -2,7 +2,7 @@ Build a 64-bit kernel for your Raspberry Pi 3 in minutes, using your `crossdev` 
 
 ## Prerequisites
 
-This guide assumes that you have already set up `crossdev` on your PC (and then used it to create an `aarch64-unknown-linux-gnu` toolchain), per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
+This guide assumes that you have already set up `crossdev` on your PC (and then used it to create a stable-branch `aarch64-unknown-linux-gnu` toolchain), per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
 
 ## Building an RPi3-Compatible 64-bit Kernel
 
