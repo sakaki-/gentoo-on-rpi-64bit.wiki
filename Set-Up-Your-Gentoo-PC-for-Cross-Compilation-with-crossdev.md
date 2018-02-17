@@ -35,9 +35,9 @@ masters = gentoo
 auto-sync = no
 ```
 
-That's the preparation done! Now, we can use `crossdev` to build a cross-toolchain for our target architecture. As the `arm64` architecture is still somewhat experimental on Gentoo, we'll proceed using the 'testing branch' tools (i.e., more cutting edge versions of `gcc` etc., but with settings otherwise as suggested on the [Gentoo wiki](https://wiki.gentoo.org/wiki/Raspberry_Pi#crossdev)):
+That's the preparation done! Now, we can use `crossdev` to build a cross-toolchain for our target architecture. As the `arm64` architecture has matured somewhat on Gentoo lately, we'll proceed using the 'stable branch' tools (i.e., non-bleeding-edge versions of `gcc` etc., and with settings otherwise as suggested on the [Gentoo wiki](https://wiki.gentoo.org/wiki/Raspberry_Pi#crossdev)):
 ```console
-gentoo_pc ~ # crossdev -t aarch64-unknown-linux-gnu --genv 'USE="cxx multilib fortran -mudflap nls openmp -sanitize"'
+gentoo_pc ~ # crossdev --stable -t aarch64-unknown-linux-gnu --genv 'USE="cxx multilib fortran -mudflap nls openmp -sanitize"'
 ```
 This may take a little time to run. Once it completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have an appropriate profile in place in your cross-environment. To do this, issue:
 ```console
