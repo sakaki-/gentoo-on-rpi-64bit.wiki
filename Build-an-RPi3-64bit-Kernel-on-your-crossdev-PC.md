@@ -6,13 +6,13 @@ This guide assumes that you have already set up `crossdev` on your PC (and then 
 
 ## Building an RPi3-Compatible 64-bit Kernel
 
-First, we need to download some kernel sources. The official Raspberry Pi Linux kernel tree (which may be found [here](https://github.com/raspberrypi/linux)) now contains support for `arm64` kernels. Decide which kernel version branch you want to build by browsing on GitHub, and then download a shallow copy of this to your PC (users with sufficient bandwidth and disk space may of course clone the entire tree, and then choose the desired branch locally, but the following approach is much faster). I recommend using _at least_ version 4.9.y to get the most up-to-date changes; in the below, I'll assume you want to use version 4.10.y (the same as in the current image; modify the instructions given for your desired branch, of course).
+First, we need to download some kernel sources. The official Raspberry Pi Linux kernel tree (which may be found [here](https://github.com/raspberrypi/linux)) now contains support for `arm64` kernels. Decide which kernel version branch you want to build by browsing on GitHub, and then download a shallow copy of this to your PC (users with sufficient bandwidth and disk space may of course clone the entire tree, and then choose the desired branch locally, but the following approach is much faster). I recommend using _at least_ version `rpi-4.14.y` to get the most up-to-date changes (and kernels that will boot on the RPi3 model B+, as well as the model B); in the below, I'll assume you want to use version `rpi-4.14.y` (the same as in the current image; modify the instructions given for your desired branch, of course).
 
 Working logged in as your regular user, _not_ root (for security), issue:
 ```console
 user@gentoo_pc ~ $ mkdir -pv kbuild && cd kbuild
 user@gentoo_pc kbuild $ rm -rf linux
-user@gentoo_pc kbuild $ git clone --depth 1 https://github.com/raspberrypi/linux.git -b rpi-4.10.y
+user@gentoo_pc kbuild $ git clone --depth 1 https://github.com/raspberrypi/linux.git -b rpi-4.14.y
 ```
 This may take some time to complete, depending on the speed of your network connection.
 
@@ -49,17 +49,19 @@ gentoo_pc linux # cp -v arch/arm64/boot/Image /mnt/piboot/kernel8.img
 ```
 Note that by default, the kernel does _not_ require a separate U-Boot loader.
 
-Next, copy over the device tree blobs (at the time of writing `arm64` was still using the `2710` dtb, but this may change to `2837` in future, so for safety, copy both):
+Next, copy over the device tree blobs (at the time of writing `arm64` was still using the `2710` dtb, but this may change to `2837` in future, so for safety, copy both, and also copy the new B+ dtb):
 ```console
+gentoo_pc linux # cp -v arch/arm64/boot/dts/broadcom/bcm2710-rpi-3-b-plus.dtb /mnt/piboot/
 gentoo_pc linux # cp -v arch/arm64/boot/dts/broadcom/bcm{2710,2837}-rpi-3-b.dtb /mnt/piboot/
 ```
 
 Lastly, copy over the modules and (kernel-created) firmware:
 ```console
 gentoo_pc linux # make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- modules_install INSTALL_MOD_PATH="/mnt/piroot"
-gentoo_pc linux # make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- firmware_install INSTALL_MOD_PATH="/mnt/piroot"
 gentoo_pc linux # cd
 ```
+
+> Note that we **don't** do a `make firmware_install` here, since that build target [has been dropped](http://lkml.iu.edu/hypermail/linux/kernel/1709.1/04650.html) for >= 4.14.
 
 All done! You can now sync the filesystem, and unmount the microSD card partitions:
 ```console
