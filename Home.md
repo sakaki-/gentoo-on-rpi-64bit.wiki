@@ -8,6 +8,7 @@ Please feel free to modify existing content, or to add new pages of your own!
     * [[Build an RPi3 64bit Kernel on your crossdev PC]]
     * [[Set Up your crossdev PC for Distributed Compilation with distcc]]
         * [[Set Up your RPi3 as a distcc Client]]
+* [[Running 32 bit Raspbian Packages on your 64 bit Gentoo System]]
 
 _Link created pages here!_
 
