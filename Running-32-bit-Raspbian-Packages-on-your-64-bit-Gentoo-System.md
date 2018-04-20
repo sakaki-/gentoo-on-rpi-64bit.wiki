@@ -209,7 +209,7 @@ And the 32-bit IDE should start up, displaying on your 'outer', 64-bit system de
 
 <img src="https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/gen64-rasp32.jpg" alt="gentoo-on-rpi3-64bit with 32-bit Raspbian chroot (screenshot)" width="960px"/>
 
-There is nothing 'magic' about this 32-bit `lazarus-ide` process: as you can see in the above screenshot, it appears within the task manager on the main desktop, along with processes from e.g., the 64-bit Firefox Quantum instance.
+There is nothing 'magic' about this 32-bit `lazarus-ide` process: as you can see in the above screenshot, it appears within the task manager on the main desktop (provided this is set to show processes from all users), along with processes from e.g., the 64-bit Firefox Quantum instance.
 
 **Please remember** that files in the `chroot`ed filesystem may be viewed (and with appropriate permission, modified) from the 'outer', 64-bit system, you just have to prefix the path with `/mnt/raspbian` (in the case of this example), **but** files on the 'outer' filesystem (e.g., `/home/demouser`) are _invisible_ inside the `chroot` (unless you explicitly bind-mount them, as we did for e.g. `/tmp`, which is shared). So, for example, what `lazarus-ide` sees as `/home/pi`, would be `/mnt/raspbian/home/pi` to applications running natively on the 64-bit 'outer' system.
 
