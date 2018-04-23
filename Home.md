@@ -10,6 +10,7 @@ Please feel free to modify existing content, or to add new pages of your own!
         * [[Set Up your RPi3 as a distcc Client]]
 * [[Running 32 bit Raspbian Packages on your 64 bit Gentoo System]]
 * [[Effective Benchmarking on your 64 bit RPi3 System]]
+* [[Create a Slimmed Down Version of the Image]]
 
 _Link created pages here!_
 
