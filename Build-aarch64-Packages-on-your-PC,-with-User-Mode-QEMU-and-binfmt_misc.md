@@ -380,7 +380,7 @@ That was an `aarch64` `ls` you just ran (courtesy of QEMU and the `binfmt_misc` 
 root@pi64-chroot ~ #  file $(which ls)
 /bin/ls: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, stripped
 root@pi64-chroot ~ #  uname --all
-Linux chiyo 4.16.3-gentoo #4 SMP Sun Apr 22 13:54:47 BST 2018 aarch64 GNU/Linux
+Linux gentoo-pc 4.16.3-gentoo #4 SMP Sun Apr 22 13:54:47 BST 2018 aarch64 GNU/Linux
 ```
 
 Your output will of course differ somewhat (different kernel version etc.), but the take-home point is: **you just ran an `aarch64` program on your `x86-64` PC system**.
