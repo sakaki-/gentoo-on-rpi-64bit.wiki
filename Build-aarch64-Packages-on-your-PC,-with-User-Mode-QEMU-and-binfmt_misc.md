@@ -196,6 +196,25 @@ root@gentoo-pc ~ # mount -v -t vfat /dev/XXX1 /mnt/piroot/boot
 
 > NB: **substitute** your actual (image) bootfs path for `/dev/XXX1` in the above command; this will be the same as for your rootfs [above](#mounting_sysroot_command), _but_ with a concluding "1" instead of "2". So, if for example your rootfs is on `/dev/sdc2`, you would use `/dev/sdc1` here; if `/dev/sdb2`, use `/dev/sdb1`; if `/dev/mmcblk0p2`, use `/dev/mmcblk0p1`, and so on.
 
+### <a id="create_new_tmpdir"></a>Specify a Build Workspace on your Host PC (Optional)
+
+Then, _if_ your mounted rootfs is on a slow device like a microSD card, it makes sense to leverage the host PC's storage for Portage's `$TMPDIR` in the `chroot` (by default, `(/mnt/piroot)/var/tmp/portage`), since this is where all the build action will happen, so we want it as fast as possible (if your RPi3's image rootfs is on e.g. a fast SSD instead, you can safely [skip this step](#oneoff_sysroot_prep)).
+
+Now, while it _is_ possible to simply bind-mount your host PC's `/var/tmp/portage` directory over `/mnt/piroot/var/tmp/portage` to achieve this goal, that can cause collisions to occur, should you try to simultaneously `emerge` the same package on the host and `chroot`. As such, it is better to create a dedicated work directory on the host PC, and mount that.
+
+Here, you have two options, choose whichever better suits your situation:
+
+Option 1: if your host PC has only modest amounts of RAM available, create the working directory on disk at an appropriate location, and then bind-mount this. So, for example, issue:
+```console
+root@gentoo-pc ~ # [[ -d /var/tmp/pi-portage ]] || (mkdir /var/tmp/pi-portage; chown portage:portage /var/tmp/pi-portage; chmod 775 /var/tmp/pi-portage)
+root@gentoo-pc ~ # mount -v --rbind /var/tmp/pi-portage /mnt/piroot/var/tmp/portage
+```
+
+Option 2: if your PC has copious RAM available (> 64GiB, say), it makes sense to create the working directory as a `tmpfs` in memory. So, for example, following [this guide](https://wiki.gentoo.org/wiki/Portage_TMPDIR_on_tmpfs) you could issue:
+```console
+root@gentoo-pc ~ # mount -v -t tmpfs -o size=16G,mode=775,uid=portage,gid=portage,nr_inodes=0 tmpfs /mnt/piroot/var/tmp/portage
+```
+
 ## <a id="oneoff_sysroot_prep"></a>Preparing the Mounted rootfs (One-Off)
 
 Now we have the image rootfs mounted, we can prepare it for use in a `binfmt_misc` `chroot`, by copying in the static QEMU, and wrapper, that we prepared [earlier](#prep_static_qemu). Issue:
@@ -491,7 +510,13 @@ You're now back natively in the 'outer' system within this terminal.
 
 If you elected to enter the `chroot` from one or more additional shell prompts [earlier](#extra_chroot_prompt), be sure to `exit` from each of these also, before continuing.
 
-Then, dismount the special bind-mounts we set up:
+Then, dismount the special mounts we set up. First, if you chose to set up working space on the host [earlier](#create_new_tmpdir), dismount that:
+
+```console
+root@gentoo-pc ~ # umount -v /mnt/piroot/var/tmp/portage
+```
+
+Then (all users) dismount the remaining mounts:
 
 ```console
 root@gentoo-pc ~ # umount -lv /mnt/piroot/{proc,sys,dev,boot,}
