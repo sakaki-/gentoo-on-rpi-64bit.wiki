@@ -12,6 +12,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Build aarch64 Packages on your PC, with User-Mode QEMU and binfmt_misc]]
 * [[Effective Benchmarking on your 64 bit RPi3 System]]
 * [[Create a Slimmed Down Version of the Image]]
+* [[Improve Swap Perfomance on your RPi3]]
 
 _Link created pages here!_
 
