@@ -104,7 +104,7 @@ With your swap device set up, you should now reboot your RPi3, to ensure that it
 To do so, once your RPi3 comes back up, open a terminal window and issue:
 
 ```console
-demouser@pi64 ~ $ readlink --canonicalize 4095c55e-f703-460e-bf7a-df83c6a32452
+demouser@pi64 ~ $ readlink --canonicalize /dev/disk/by-uuid/4095c55e-f703-460e-bf7a-df83c6a32452
 /dev/sda1
 demouser@pi64 ~ $ cat /proc/swaps
 Filename    Type        Size       Used  Priority
