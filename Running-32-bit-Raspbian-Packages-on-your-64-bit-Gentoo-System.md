@@ -24,7 +24,7 @@ Once you have it downloaded, write it to an (unused) USB stick (2GB minimum, be 
 
 The writing process should take no more than around 15 minutes to complete.
 
-## Configuring your RPi3 to Boot from USB
+## <a id="enable_usb_boot"></a>Configuring your RPi3 to Boot from USB
 
 Next, you'll need to configure your RPi3 to boot from USB.
 
