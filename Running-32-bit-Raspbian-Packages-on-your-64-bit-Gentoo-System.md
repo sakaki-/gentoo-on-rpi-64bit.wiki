@@ -152,6 +152,7 @@ Next, ensure that desktop apps launched by the `pi` user from this session know 
 
 ```console
 pi@chroot-32:~ $ export XAUTHORITY="/home/pi/.Xauthority"
+pi@chroot-32:~ $ export DISPLAY=":0.0"
 ```
 
 And that's the setup complete! Have a look around your `chroot` 'jail':
