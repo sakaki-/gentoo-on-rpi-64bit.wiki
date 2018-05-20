@@ -55,7 +55,7 @@ gentoo_pc linux # cp -v arch/arm64/boot/dts/broadcom/bcm2710-rpi-3-b-plus.dtb /m
 gentoo_pc linux # cp -v arch/arm64/boot/dts/broadcom/bcm{2710,2837}-rpi-3-b.dtb /mnt/piboot/
 ```
 
-Lastly, copy over the modules and (kernel-created) firmware:
+Lastly, copy over the modules:
 ```console
 gentoo_pc linux # make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- modules_install INSTALL_MOD_PATH="/mnt/piroot"
 gentoo_pc linux # cd
