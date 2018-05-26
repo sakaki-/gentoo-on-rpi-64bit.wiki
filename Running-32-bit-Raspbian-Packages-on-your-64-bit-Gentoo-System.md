@@ -218,6 +218,27 @@ You can install and run any 32-bit applications you like in this way. Have fun ^
 
 > However, what you _cannot_ do is link a 32-bit library into a 64-bit app, or vice versa. Not something you're even likely to try, but just for the record ^-^
 
+### Additional Hint: Overriding `uname`
+
+Certain applications (such as Mathematica) check the machine type on startup via `uname`: to override this so those programs will start, you can e.g., put an executable script like the following at `/usr/local/bin/uname` (_inside_ the `chroot` filesystem, that is):
+
+```bash
+#!/bin/bash
+# Override reported uname --machine type in chroot, to armv7l
+# as some programs like mathematica check this
+#
+# Copyright (c) 2018 sakaki <sakaki@deciban.com>
+# License: GPL v3+
+# NO WARRANTY
+
+if ((1==${#})) && [[ "-m" == "${1}" || "--machine" == "${1}" ]]; then
+	echo "armv7l"
+else
+	# pass to default handler
+	/bin/uname ${@}
+fi
+```
+
 ## Exiting the `chroot`, and Cleaning Up
 
 When you're done, close (e.g.) the `lazarus-ide` application (and anything else you started from inside the `chroot`) and then exit the chroot itself:
