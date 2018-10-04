@@ -19,7 +19,7 @@ The instructions which follow may easily be adapted for other target sysroot / h
 
 ## <a id="prep_static_qemu"></a>Preparing a Static QEMU on your Gentoo PC
 
-> <a id="downloadable_qemu"></a>Note that I also have _prebuilt_ `x86-64` versions of the static `qemu-aarch64` and `qemu-aarch64-wrapper` binaries referred to in this section available for download on GitHub ([here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.1/qemu-aarch64) and [here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.1/qemu-aarch64-wrapper)); you may prefer to use these to save time (or if using a non-Gentoo PC host). Use at your own risk! The wrapper is GPL-3 licensed, for the QEMU licenses, please see [here](https://packages.gentoo.org/packages/app-emulation/qemu).
+> <a id="downloadable_qemu"></a>Note that I also have _prebuilt_ `x86-64` versions of the static `qemu-aarch64` and `qemu-aarch64-wrapper` binaries referred to in this section available for download on GitHub ([here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.2/qemu-aarch64) and [here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.1/qemu-aarch64-wrapper)); you may prefer to use these to save time (or if using a non-Gentoo PC host). Use at your own risk! The wrapper is GPL-3 licensed, for the QEMU licenses, please see [here](https://packages.gentoo.org/packages/app-emulation/qemu).
 
 First, you'll need to build a statically-linked `x86-64` QEMU user-mode emulator for `aarch64`.
 
@@ -494,6 +494,8 @@ If your package [build involves `javac`](https://bugs.linaro.org/show_bug.cgi?id
 Note that you may also see a number of QEMU errors emitted during regular builds, of the form "qemu: Unsupported syscall: nnn". This occurs because QEMU has to map the `aarch64` Linux kernel call numbers (and arguments) into a form comprehensible by your PC's `x86-64` kernel - and the mapping code, while pretty good, is not complete. You can see a lookup table for these system calls [here](https://fedora.juszkiewicz.com.pl/syscalls.html). The two most common unsupported syscalls encountered when emerging are:
 * **277**: [`seccomp`](http://www.man7.org/linux/man-pages/man2/seccomp.2.html): this is [called by the `scanelf` program](https://forums.gentoo.org/viewtopic-p-8005536.html#8005536) during Portage QA checks (and a few other places). It may safely be ignored, as `scanelf` still produces valid output even when `seccomp` is unavailable. To suppress the message, you can re-emerge `app-misc/pax-utils` (which supplies `scanelf`) with the `-seccomp` USE flag (thanks to [deagol](https://forums.gentoo.org/viewtopic-p-8005536.html#8005536) for this tip).
 * **285**: [`copy_file_range`](http://www.man7.org/linux/man-pages/man2/copy_file_range.2.html): this call is emulated by modern `glibc` where not available, and as it only [became available with Linux 4.5](http://www.man7.org/linux/man-pages/man2/copy_file_range.2.html#VERSIONS), programs should have alternative mechanisms in place anyway if invoking it fails. Therefore, this error may also generally safely be ignored.
+
+> Some of these issues may have been resolved with the 3.0.0 release of `app-emulation/qemu` - to be checked.
 
 ## <a id="exiting_chroot"></a>Exiting the `chroot`, and Cleaning Up
 
