@@ -13,6 +13,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Effective Benchmarking on your 64 bit RPi3 System]]
 * [[Create a Slimmed Down Version of the Image]]
 * [[Improve Swap Perfomance on your RPi3]]
+* [[Run Another OS on your RPi3 as a Virtualized QEMU Guest under KVM]]
 
 _Link created pages here!_
 
