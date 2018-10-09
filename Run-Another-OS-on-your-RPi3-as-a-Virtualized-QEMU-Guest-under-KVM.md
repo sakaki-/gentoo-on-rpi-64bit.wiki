@@ -148,3 +148,7 @@ On the text console, you can use <kbd>Ctrl</kbd><kbd>a</kbd> then <kbd>c</kbd> t
 > The current kernel config may be viewed [here](https://github.com/sakaki-/bcmrpi3-kernel-bis/blob/master/config), diff against the standard `bcmrpi3_defconfig` [here](https://github.com/sakaki-/bcmrpi3-kernel-bis/blob/master/vs_bcmrpi3_config.diff).
 
 Have fun ^-^
+
+## Next Steps
+
+Now that you have a console-based QEMU guest OS running with KVM virtualization, why not extend it to run a GUI? Please see [[these instructions|Adding a GUI to your QEMU KVM Guest OS]] for details on how to proceed.
