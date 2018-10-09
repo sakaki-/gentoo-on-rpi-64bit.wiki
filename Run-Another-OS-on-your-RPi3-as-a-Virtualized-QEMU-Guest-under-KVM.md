@@ -17,6 +17,10 @@ In this tutorial, I'll run through how to start up the following (which you can 
 *  [cloud-init `NoCloud` data source](https://cloudinit.readthedocs.io/en/latest/topics/datasources/nocloud.html) set up, to provide the initial machine name, ubuntu user's password etc.
 *  running as the regular user (`demouser`), not `root`.
 
+## About KVM on aarch64/arm64
+
+Just before we dive in, a brief introduction to terminology may be in order. KVM (here) stands for ["Kernel-based Virtual Machine"](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine): a virtualization infrastructure for the Linux kernel that turns it into a [hypervisor](https://en.wikipedia.org/wiki/Hypervisor). This technology, together with some userspace "glue" (here, [QEMU](https://en.wikipedia.org/wiki/QEMU)), allows two (or more) distinct operating systems to efficiently, and securely, share a common SoC. Unlike emulation, both host and guest run almost all instructions natively (without translation). And unlike a chroot, this arrangement allows both host and guest to run distinct kernels (and init systems). A short intro to KVM on ARM may be found [here](https://lwn.net/Articles/557132/) (this is for 32-bit v7, but the 64-bit v8 code is [not too different](https://lwn.net/Articles/550546/), so the concepts are still relevant).
+
 ## Downloading the Target Image and UEFI BIOS
 
 Begin with your `gentoo-on-rpi3-64bit` system booted to the graphical desktop, with network connectivity established.
