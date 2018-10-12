@@ -19,7 +19,7 @@ demouser@pi64 ~ $ sudo rc-update del cronie default
 
 Then, reboot. Your system will start back up to a textual prompt.
 
-> Any Bluetooth keyboard you have [paired](https://github.com/sakaki-/gentoo-on-rpi3-64bit#add_bt_device) (and trusted) should still be usable at the textual prompt, after a restart (and obviously, a wired or 'USB-dongled' wireless keyboard will also be usable). However, since the graphical `NetworkManager` control applet won't be running, WiFi will not be operational (it _can_ be brought up in a wireless context, but that is beyond the scope of this short note). If you have an Ethernet cable connected, that should work however, so you can e.g. `ssh` in via that route, if you don't want to attach a monitor.
+> Any Bluetooth keyboard you have [paired](https://github.com/sakaki-/gentoo-on-rpi3-64bit#add_bt_device) (and trusted) should still be usable at the textual prompt, after a restart (and obviously, a wired or 'USB-dongled' wireless keyboard will also be usable). However, since the graphical `NetworkManager` control applet won't be running, WiFi will not be operational (it _can_ be brought up in a headless context, but that is beyond the scope of this short note). If you have an Ethernet cable connected, that should work however, so you can e.g. `ssh` in via that route, if you don't want to attach a monitor.
 
 Login, and run your benchmark.
 
