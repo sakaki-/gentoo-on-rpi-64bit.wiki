@@ -91,10 +91,11 @@ swapon /dev/sda1
 
 The output you see will differ from the above, obviously, but the important thing is to check that a swap signature is found, and that the mapped path (here, `/dev/sda1`) matches the one you passed to `mkswap` [earlier](#format_swap).
 
-Assuming that works (and that only your new swap partition was reported), delete the old swapfile to save space:
+Assuming that works (and that only your new swap partition was reported), delete the old swapfile to save space (and ensure it does not get recreated on next boot):
 
 ```console
 demouser@pi64 ~ $ sudo rm -v /var/cache/swap/swap1
+demouser@pi64 ~ $ sudo rc-update del rpi3-expand-swap default
 ```
 
 ## <a id="testing_use"></a>Testing and Use
