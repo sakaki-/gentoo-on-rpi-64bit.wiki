@@ -15,6 +15,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Improve Swap Perfomance on your RPi3]]
 * [[Run Another OS on your RPi3 as a Virtualized QEMU Guest under KVM]]
     * [[ Adding a GUI to your QEMU KVM Guest OS ]]
+* [[Run a Remote VNC Desktop on your RPi3]]
 
 _Link created pages here!_
 
