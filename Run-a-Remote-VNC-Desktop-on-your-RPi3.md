@@ -19,6 +19,7 @@ Although not shipped pre-installed with the image, the [FOSS](https://en.wikiped
 So, to install it, running as the regular user, you need simply issue:
 
 ```console
+demouser@pi64 ~ $ sudo emaint sync --repo rpi3
 demouser@pi64 ~ $ sudo emerge --verbose --noreplace net-misc/tigervnc
 ```
 
