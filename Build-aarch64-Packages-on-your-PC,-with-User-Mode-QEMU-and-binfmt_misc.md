@@ -416,6 +416,8 @@ So let's try that out next!
 
 You can perform (almost) any standard [`emerge`](https://dev.gentoo.org/~zmedico/portage/doc/man/emerge.1.html) or [`ebuild`](https://dev.gentoo.org/~zmedico/portage/doc/man/ebuild.1.html) operation within the `chroot` (some exceptions are described in a [later section](#no_silver_bullet)).
 
+> Note: if using modern versions of Portage, you may need to turn **off** `pid-sandbox` in `FEATURES` to allow `emerge` to work correctly in a `chroot` environment. See e.g. [this thread](https://forums.gentoo.org/viewtopic-p-8302518.html#8302518) for further details.
+
 For example, suppose we wanted to build the package `dev-lang/rust-1.25.0` (and any dependencies), using all available (PC) threads where possible, and inhibiting the specified `MAKEOPTS` value from being subsequently 'clamped' too low during the build by protective `package.bashrc` entries in the [custom profile](https://github.com/sakaki-/rpi3-overlay/tree/master/profiles/targets/rpi3/package.bashrc).
 
 To do so, issue (e.g.):
