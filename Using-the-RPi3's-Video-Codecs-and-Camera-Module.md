@@ -81,4 +81,4 @@ demouser@pi64 ~ $ gst-launch-1.0 -e -vvv filesrc location=test.mkv ! matroskadem
 
 ## Miscellaneous Hints
 
-You can append `-nostats -loglevel 0` to any of above `ffmpeg` commands, to suppress the chatty terminal output (particularly useful with the v4l2 m2m codecs).
+You can append `-nostats -loglevel 0` to any of above `ffmpeg` / `ffplay` commands, to suppress the chatty terminal output (particularly useful with the v4l2 m2m codecs).
