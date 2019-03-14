@@ -28,9 +28,9 @@ Next, modify the configuration if you like to suit your needs (this step is opti
 user@gentoo_pc linux $  make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- menuconfig
 ```
 
-When ready, go ahead and build the kernel, modules, included firmware and dtbs. Issue:
+When ready, go ahead and build the kernel, modules, and dtbs. Issue:
 ```console
-user@gentoo_pc linux $  nice -n 19 make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- -j$(nproc)
+user@gentoo_pc linux $  nice -n 19 make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- -j$(nproc) Image modules dtbs
 ```
 
 This does a parallel `make`, so on a modern PC, it shoudn't take long (5-15 mins). The build is forced to run at the lowest system priority, to prevent your machine becoming too unresponsive during this time.
