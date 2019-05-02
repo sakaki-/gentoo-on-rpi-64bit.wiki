@@ -231,7 +231,7 @@ Comment out the following line in that file, so it now reads:
 #dtoverlay=vc4-fkms-v3d,cma-256
 ```
 
-Leave the rest of the file as-is. Save, and exit the editor. Make sure you have set up the `tigervnc` server to automatically start up on boot (as described [above](#start_on_boot)), the reboot your RPi3.
+Leave the rest of the file as-is. Save, and exit the editor. Make sure you have set up the `tigervnc` server to automatically start up on boot (as described [above](#start_on_boot)), then reboot your RPi3.
 
 Should you wish to re-enable a locally connected display at some point in future, simply uncomment the above line in `/boot/config.txt` again, and then issue:
 
