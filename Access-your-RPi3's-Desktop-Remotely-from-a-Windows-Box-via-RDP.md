@@ -114,7 +114,7 @@ Next, we can set up the client Windows box. In what follows, I'll assume you're 
 
 ### Connecting from a Windows 10 System, using the built-in Remote Desktop App
 
-To begin, determine the IP address of your RPi3 (you can e.g. use the `ifconfig` command in a terminal for this, if connecting to a Pi directly connected to your local subnet).
+To begin, determine the IP address of your RPi3 (you can e.g. use the `ifconfig` command in a terminal on your Pi for this, if both it and the Windows client box are directly connected to the same subnet).
 
 Once done, type `Remote Desktop` in the `Search Windows` box, and then click on the <kbd>Remote Desktop Connection</kbd> icon that appears.
 
@@ -134,7 +134,11 @@ The IP address and certificate name information should match that you created [e
 
 > Tip: to double-check you haven't been prey to a ['man-in-the-middle' attack](https://en.wikipedia.org/wiki/Man-in-the-middle_attack), click on <kbd>View certificate...</kbd>, and check that the `Thumbprint` (shown in the <kbd>Details</kbd> tab) matches that computed [earlier](#generate_fingerprint). Press <kbd>OK</kbd> to close the dialog, once satisfied.
 
-Check the `Don't ask me again for connections to this computer` box (as shown above), and then click <kbd>Yes</kbd> (this stores a single-machine, single-certificate exception). If successful, you should shortly see an `xrdp` login panel, similar to the below:
+Check the `Don't ask me again for connections to this computer` box (as shown above), and then click <kbd>Yes</kbd> (this stores a single-machine, single-certificate exception).
+
+> Other approaches are possible here, but this is generally the simplest way to proceed.
+
+If successful, you should shortly see an `xrdp` login panel, similar to the below:
 
 ![Entering password on xrdp](https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/remote_desktop_login.jpg)
 
