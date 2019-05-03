@@ -16,6 +16,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Run Another OS on your RPi3 as a Virtualized QEMU Guest under KVM]]
     * [[ Adding a GUI to your QEMU KVM Guest OS ]]
 * [[Run a Remote VNC Desktop on your RPi3]]
+* [[Access your RPi3's Desktop Remotely from a Windows Box via RDP]]
 * [[Using the RPi3's Video Codecs and Camera Module]]
 
 _Link created pages here!_
