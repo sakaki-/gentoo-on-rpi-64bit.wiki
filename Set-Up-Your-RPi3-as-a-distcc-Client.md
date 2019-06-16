@@ -8,10 +8,11 @@ This guide assumes that you have already set up your PC as a `distcc` server as 
 
 In what follows, I'm going to assume your PC is at the fixed address **192.168.1.116**; obviously, adapt the instructions as appropriate to match your setup.
 
-As we are using a stable-branch compiler on the PC, but the RPi3 image uses the 'testing' (aka `~arm64`) branch by default, begin by downgrading your `gcc` compiler on the RPi3 to the 'stable' version (this version is also available on the binhost, so the following process shouldn't take long). Issue:
+As we are using a stable-branch compiler on the PC, but the RPi3 image uses the 'testing' (aka `~arm64`) branch by default, begin by downgrading your `gcc` compiler (and `binutils`, for consistency) on the RPi3 to the 'stable' version (this version is also available on the binhost, so the following process shouldn't take long). Issue:
 ```console
+pi64 ~ # echo "sys-devel/binutils -~arm64" >> /etc/portage/package.accept_keywords/binutils
 pi64 ~ # echo "sys-devel/gcc -~arm64" >> /etc/portage/package.accept_keywords/gcc
-pi64 ~ # emerge -u sys-devel/gcc
+pi64 ~ # emerge -u sys-devel/binutils sys-devel/gcc
 pi64 ~ # gcc-config --list-profiles
 ```
 
