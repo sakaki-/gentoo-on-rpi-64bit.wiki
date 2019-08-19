@@ -2,7 +2,7 @@ Easily create a slimmed-down variant of the image, with or without a desktop GUI
 
 ## Introduction
 
-The [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image ships with a full Xfce4 desktop system, and a relatively comprehensive set of applications (e.g. LibreOffice, Firefox etc.), pre-installed.
+The [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image ships with a full Xfce4 desktop system, and a relatively comprehensive set of applications (e.g. LibreOffice, Firefox etc.), pre-installed.
 
 While this is convenient for new users, you may wish to create a "slimmed-down" system, so that e.g. `genup` runs are faster, and the image size overall is reduced.
 
@@ -22,7 +22,7 @@ demouser@pi64 ~ $ sudo mousepad /var/lib/portage/world &>/dev/null&
 
 (this will open the file for editing)
 
-> **Caution:** do **not** delete the `dev-embedded/rpi3-64bit-meta` line as this is necessary to keep e.g. the Xfce4 desktop, and other support services and applications, installed.
+> **Caution:** do **not** delete the `dev-embedded/rpi-64bit-meta` line as this is necessary to keep e.g. the Xfce4 desktop, and other support services and applications, installed.
 
 Once the file only contains packages you want to keep, save it, and close `mousepad`.
 
@@ -52,26 +52,26 @@ When that finishes, reboot to double-check all is well and that the GUI still co
 
 To purge the GUI desktop (and apps) from your system completely, useful if e.g., you want to maintain a headless server, is also straighforward.
 
-Begin by following the steps in [option 1, above](#retain_xfce4), but remove _all_ lines in `/var/lib/portage/world`, except for `dev-embedded/rpi3-64bit-meta` (which must be retained).
+Begin by following the steps in [option 1, above](#retain_xfce4), but remove _all_ lines in `/var/lib/portage/world`, except for `dev-embedded/rpi-64bit-meta` (which must be retained).
 
 > If you have installed any _non-graphical_ packages _directly_ yourself (via `emerge`), their stanzas may also be kept, at your option.
 
 With that done, open a terminal at the (slimmed down!) desktop, and issue:
 
 ```console
-demouser@pi64 ~ $ sudo mousepad /etc/portage/package.use/rpi3-64bit-meta &>/dev/null&
+demouser@pi64 ~ $ sudo mousepad /etc/portage/package.use/rpi-64bit-meta &>/dev/null&
 ```
 
 And edit that file, so that at the bottom you have as the only _uncommented_ line (all lines starting with `#` in this file are comments, and may safely be retained):
 
 ```ini
-dev-embedded/rpi3-64bit-meta -xfce
+dev-embedded/rpi-64bit-meta -xfce
 ```
 
 Save, and exit mousepad. Next, re-emerge the meta-package. This will 'untether' Xfce4 and all its (non-core) dependencies (but they will still be installed, for the moment - it's just that their reference count will now be zero):
 
 ```console
-demouser@pi64 ~ $ sudo emerge -v rpi3-64bit-meta
+demouser@pi64 ~ $ sudo emerge -v rpi-64bit-meta
 ```
 
 Let this run to completion, it won't take long.
