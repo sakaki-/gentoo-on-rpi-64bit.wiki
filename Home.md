@@ -13,7 +13,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Build aarch64 Packages on your PC, with User-Mode QEMU and binfmt_misc]]
 * [[Effective Benchmarking on your 64 bit RPi System]]
 * [[Create a Slimmed Down Version of the Image]]
-* [[Improve Swap Perfomance on your RPi3]]
+* [[Improve Swap Perfomance on your RPi]]
 * [[Run Another OS on your RPi as a Virtualized QEMU Guest under KVM]]
     * [[ Adding a GUI to your QEMU KVM Guest OS ]]
 * [[Run a Remote VNC Desktop on your RPi]]
