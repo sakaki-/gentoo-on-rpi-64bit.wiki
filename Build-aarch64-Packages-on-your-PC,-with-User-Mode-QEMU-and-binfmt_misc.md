@@ -2,13 +2,13 @@ Compile resource-hungry `aarch64` builds from a `chroot` on your PC, using QEMU'
 
 ## Introduction
 
-Although most Gentoo packages can straighforwardly be built from source on an RPi3 (particularly if you have [`distcc`](https://wiki.gentoo.org/wiki/Distcc) backing, as described elsewhere in [this wiki](https://github.com/sakaki-/gentoo-on-rpi3-64bit/wiki)), some are more problematic. For example, at the time of writing, [`dev-lang/rust`](https://packages.gentoo.org/packages/dev-lang/rust) cannot exploit `distcc` (nor will it cross-emerge), and tops out at about 3GiB of swap emerging natively on an RPi3. This is very inefficient, and can lead to build times measured (literally) in days.
+Although most Gentoo packages can straighforwardly be built from source on an RPi3/4 (particularly if you have [`distcc`](https://wiki.gentoo.org/wiki/Distcc) backing, as described elsewhere in [this wiki](https://github.com/sakaki-/gentoo-on-rpi-64bit/wiki)), some are more problematic. For example, at the time of writing, [`dev-lang/rust`](https://packages.gentoo.org/packages/dev-lang/rust) cannot exploit `distcc` (nor will it cross-emerge), and tops out at about 3GiB of swap emerging natively on an RPi3. This is very inefficient, and can lead to build times measured (literally) in days.
 
 But there is another way! Using the [`binfmt_misc`](https://www.kernel.org/doc/Documentation/admin-guide/binfmt-misc.rst) framework, you can request your PC's Linux kernel vector through a nominated "handler" (interpreter or emulator), any time it is asked to invoke an alien userland binary whose initial bytes match a given pattern. As such, if we register a (statically compiled for `x86-64`) user-mode [QEMU](https://en.wikipedia.org/wiki/QEMU) `aarch64` emulator in this capacity, for files matching the `aarch64` ELF header "[magic](https://unix.stackexchange.com/questions/153352/what-is-elf-magic)", we can temporarily mount our RPi3 system's rootfs ('sysroot') on the PC, `chroot` into it, and then invoke `emerge` operations from there.
 
-The technique may feel slightly surreal the first time you try it, but it works, and can be very useful. Because the `chroot`-ed system is _not_ using QEMU in full system-emulation-mode (but rather, in [user-mode](https://en.wikipedia.org/wiki/QEMU#Operating_modes), where only individual userland binaries are [dynamically translated](http://www.csd.uoc.gr/~hy428/reading/qemu-internals-slides-may6-2014.pdf) on demand, and the PC's kernel still [ultimately handles](https://en.wikipedia.org/wiki/Thunk#Interoperability) all system calls), you can use all the memory and CPU threads available on your PC - so no more 1GiB RAM limit (or swapping)! Furthermore, on a sufficiently powerful `x86-64` host, the improved parallelism available (for all "guest" compiler types, even `rustc` etc.) easily outweighs the loss in per-thread performance (due to binary translation) when compared to native RPi3 execution.
+The technique may feel slightly surreal the first time you try it, but it works, and can be very useful. Because the `chroot`-ed system is _not_ using QEMU in full system-emulation-mode (but rather, in [user-mode](https://en.wikipedia.org/wiki/QEMU#Operating_modes), where only individual userland binaries are [dynamically translated](http://www.csd.uoc.gr/~hy428/reading/qemu-internals-slides-may6-2014.pdf) on demand, and the PC's kernel still [ultimately handles](https://en.wikipedia.org/wiki/Thunk#Interoperability) all system calls), you can use all the memory and CPU threads available on your PC - so no more 1GiB RAM limit (or swapping)! Furthermore, on a sufficiently powerful `x86-64` host, the improved parallelism available (for all "guest" compiler types, even `rustc` etc.) easily outweighs the loss in per-thread performance (due to binary translation) when compared to native RPi3 (or even RPi4) execution.
 
-In what follows, I'll describe how to set this up when using my [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image's rootfs, and a Gentoo Linux PC. It isn't hard to do ^-^
+In what follows, I'll describe how to set this up when using my [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image's rootfs, and a Gentoo Linux PC. It isn't hard to do ^-^
 
 > Note for advanced users: while this user-mode QEMU / `binfmt_misc` / `chroot` approach _can_ be used as an pure alternative to `distcc` on a sufficiently powerful PC host, actually the two approaches complement each other well. That's because:
 >  * QEMU can add PC muscle behind tricky compiles (such as those using e.g. `rustc`) which do _not_ distribute, but
@@ -19,7 +19,7 @@ The instructions which follow may easily be adapted for other target sysroot / h
 
 ## <a id="prep_static_qemu"></a>Preparing a Static QEMU on your Gentoo PC
 
-> <a id="downloadable_qemu"></a>Note that I also have _prebuilt_ `x86-64` versions of the static `qemu-aarch64` and `qemu-aarch64-wrapper` binaries referred to in this section available for download on GitHub ([here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.2/qemu-aarch64) and [here](https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases/download/v1.2.1/qemu-aarch64-wrapper)); you may prefer to use these to save time (or if using a non-Gentoo PC host). Use at your own risk! The wrapper is GPL-3 licensed, for the QEMU licenses, please see [here](https://packages.gentoo.org/packages/app-emulation/qemu).
+> <a id="downloadable_qemu"></a>Note that I also have _prebuilt_ `x86-64` versions of the static `qemu-aarch64` and `qemu-aarch64-wrapper` binaries referred to in this section available for download on GitHub ([here](https://github.com/sakaki-/gentoo-on-rpi-64bit/releases/download/v1.2.2/qemu-aarch64) and [here](https://github.com/sakaki-/gentoo-on-rpi-64bit/releases/download/v1.2.1/qemu-aarch64-wrapper)); you may prefer to use these to save time (or if using a non-Gentoo PC host). Use at your own risk! The wrapper is GPL-3 licensed, for the QEMU licenses, please see [here](https://packages.gentoo.org/packages/app-emulation/qemu).
 
 First, you'll need to build a statically-linked `x86-64` QEMU user-mode emulator for `aarch64`.
 
@@ -57,7 +57,7 @@ root@gentoo-pc ~ # file /usr/bin/qemu-aarch64
 
 The output you see may of course differ slightly, depending on the current versions of software installed on your PC, but the important thing to note is that this is an `x86-64` binary, and is statically linked (requires no dynamic libraries at run-time to function).
 
-We'll not have the kernel call this QEMU application directly, however. Instead, we'll use a _wrapper_, to allow us to pass additional arguments to it when invoked - in this case, to stipulate the type of CPU to emulate (_viz_.: a [Cortex A53](https://en.wikipedia.org/wiki/ARM_Cortex-A53) for RPi3 B/B+).
+We'll not have the kernel call this QEMU application directly, however. Instead, we'll use a _wrapper_, to allow us to pass additional arguments to it when invoked - in this case, to stipulate the type of CPU to emulate (_viz_.: a [Cortex A53](https://en.wikipedia.org/wiki/ARM_Cortex-A53) for RPi3 B/B+; if you prefer to emulate an RPi4, use `cortex-a72` instead).
 
 To do so, create a file called `qemu-aarch64-wrapper.c`, and put in it:
 
@@ -161,11 +161,11 @@ Once the new kernel has been built and installed successfully, reboot to start u
 
 That done, you are in a position to follow along with the rest of the tutorial, so continue reading [immediately below](#mounting_sysroot).
 
-## <a id="mounting_sysroot"></a>Mounting your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) Image's rootfs and bootfs
+## <a id="mounting_sysroot"></a>Mounting your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) Image's rootfs and bootfs
 
-Next, we need to mount the root and boot filing systems ('rootfs' and 'bootfs') of your RPi3's [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image on your PC.
+Next, we need to mount the root and boot filing systems ('rootfs' and 'bootfs') of your RPi4/3's [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image on your PC.
 
-If you are currently running the image on your RPi3, shut this down and, when ready, disconnect power. Then take the microSD card from the RPi3, and insert it into your PC.
+If you are currently running the image on your RPi, shut this down and, when ready, disconnect power. Then take the microSD card from the RPi, and insert it into your PC.
 
 > You may need an adaptor to do this, depending on what slots are available on your PC, just as when you wrote the original project image. Users booting their RPi3 from a USB stick, or USB-adapted SSD, should of course just substitute that device for the microSD card in these instructions.
 
@@ -268,7 +268,7 @@ As you can see, the first 19 bytes of the `x86-64` `ls` binary are
 `7f454c4602010100000000000000000003003e`, which when masked with
 `fffffffffffffffcfffffffffffffffffeffff` is `7f454c4602010100000000000000000002003e`. This does _not_ match the target `7f454c460201010000000000000000000200b7` ("ELF" = `454c46`) magic. By contrast, the first 19 bytes of the `aarch64` `ls` binary are `7f454c460201010000000000000000000300b7`, which when masked is `7f454c460201010000000000000000000200b7`. This _does_ match.
  
-> Note that this rule will cause _all_ attempted execution of `aarch64` binaries on your PC to vector to the `qemu-aarch64-wrapper` handler; if you are emulating multiple different `aarch64` processors, this may not be what you want. For most users however, a direct vector like this is the most straightforward approach.
+> Note that this rule will cause _all_ attempted execution of `aarch64` binaries on your PC to vector to the `qemu-aarch64-wrapper` handler; if you are emulating multiple different `aarch64` processors, this may not be what you want. For most users however, a direct vector like this is the most straightforward approach. Note also that although the RPi3 and RPi4 use different processors, they are both ARMv8a architecture systems.
 
 Save the `/etc/binfmt.d/qemu-aarch64` file, and then restart the `binfmt` service to pick it up. This service should already be installed (and activated) on your PC, whether you are running `OpenRC` or `systemd`.
 
@@ -406,7 +406,7 @@ Your output will of course differ somewhat (different kernel version etc.), but 
 
 > Indeed, this has been happening behind the scenes from the moment you launched `/bin/bash` in the `chroot` ^-^.
 
-Nevertheless, you can do much more than that! As we are `chroot`-ed inside a full Gentoo system (in this terminal window), we can leverage your PC's (hopefully!) larger memory and parallel processing capability, allowing us to `emerge` packages, such as `dev-lang/rust`, whose build requirements (swap etc.) are prohibitive when running 'natively' on an RPi3.
+Nevertheless, you can do much more than that! As we are `chroot`-ed inside a full Gentoo system (in this terminal window), we can leverage your PC's (hopefully!) larger memory and parallel processing capability, allowing us to `emerge` packages, such as `dev-lang/rust`, whose build requirements (swap etc.) are prohibitive when running 'natively' on an RPi3 (or even RPi4, for packages such as Chromium).
 
 > Another advantage is potentially faster media access speeds, particularly if your PC has USB 3 access to your image's rootfs (microSD card, USB stick or SSD).
 
@@ -469,9 +469,9 @@ root@pi64-chroot ~ # rustc --version
 rustc 1.25.0-dev
 ```
 
-Furthermore, because the [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image defaults to having the `buildpkg` [FEATURES](https://wiki.gentoo.org/wiki/FEATURES) directive set, a binary package will _also_ automatically have been created in `$PKGDIR` (which is `/usr/portage/packages`, unless you have customized it), as a by-product of the `emerge`, and through this you can efficiently install your new package on other RPi3 units (running the same OS).
+Furthermore, because the [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image defaults to having the `buildpkg` [FEATURES](https://wiki.gentoo.org/wiki/FEATURES) directive set, a binary package will _also_ automatically have been created in `$PKGDIR` (which is `/usr/portage/packages`, unless you have customized it), as a by-product of the `emerge`, and through this you can efficiently install your new package on other RPi3 units (running the same OS).
 
-In the case of our example, the created binary package is `/usr/portage/packages/dev-lang/rust-1.25.0.tbz2`. If you copy this to the same location on another [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) RPi3, and then on that machine run:
+In the case of our example, the created binary package is `/usr/portage/packages/dev-lang/rust-1.25.0.tbz2`. If you copy this to the same location on another [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) RPi, and then on that machine run:
 
 ```console
 pi64 ~ # emaint binhost --fix
@@ -529,9 +529,9 @@ root@gentoo-pc ~ # sync
 
 > That's ell-vee, the '-l' being the short-form for `--lazy`, without which you have to follow a very strict order to get dismounting to work correctly.
 
-Once this completes, you can safely remove your gentoo-on-rpi3-64bit microSD card (or other media) into your (powered off) RPi3, and reboot it. Your newly built package(s) should now be useable!
+Once this completes, you can safely remove your gentoo-on-rpi-64bit microSD card (or other media) into your (powered off) RPi3 / RPi4, and reboot it. Your newly built package(s) should now be useable!
 
-To re-enter the `chroot` again with the same image, simply follow the process from "Mounting your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) Image's rootfs and bootfs" [above](#mounting_sysroot), but _omit_ the sections marked "(One-Off)" (_viz_.: "[Preparing the Mounted rootfs (One-Off)](#oneoff_sysroot_prep)" and "[Adding a `binfmt_misc` Matching Rule (One-Off)](#register_handler)").
+To re-enter the `chroot` again with the same image, simply follow the process from "Mounting your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) Image's rootfs and bootfs" [above](#mounting_sysroot), but _omit_ the sections marked "(One-Off)" (_viz_.: "[Preparing the Mounted rootfs (One-Off)](#oneoff_sysroot_prep)" and "[Adding a `binfmt_misc` Matching Rule (One-Off)](#register_handler)").
 
 Have fun ^-^
 

@@ -1,17 +1,17 @@
-Efficiently run a second operating system as a virtualized guest on your RPi3, using QEMU with `KVM` acceleration!
+Efficiently run a second operating system as a virtualized guest on your RPi4 or RPi3, using QEMU with `KVM` acceleration!
 
 ## Introduction
 
-Because version >=1.2.2 of the [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image ships with [KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine) enabled in the kernel, you can easily leverage this to efficiently run additional 'guest' operating systems on your RPi3, using QEMU as the virtualizer.
+Because version >=1.2.2 of the [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image ships with [KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine) enabled in the kernel, you can easily leverage this to efficiently run additional 'guest' operating systems on your RPi3, using QEMU as the virtualizer.
 
 In this tutorial, I'll run through how to start up the following (which you can obviously adapt as required):
-*  hardware: RPi3 (B or B+);
-*  'host' OS: >= v1.3.0 of this bootable [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image;
+*  hardware: RPi3 (B or B+) or RPi4 B;
+*  'host' OS: >= v1.3.0 of this bootable [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image;
 *  'guest' OS: the latest official 64-bit aarch64 [cloud image](https://cloud-images.ubuntu.com/) of Ubuntu Server 18.04 LTS ('bionic beaver') (cloud images are deliberately minimal, so well suited for our needs);
 *  virtualizer: `app-emulation/qemu-3.0.0`
 *  BIOS: tianocore aarch64 EFI;
 *  cores: 2 out of the 4 available;
-*  memory: 256 MiB memory allocation (from the RPi3's 1GiB);
+*  memory: 256 MiB memory allocation (from the RPi3's 1GiB; you can allocate more on higher memory RPi4 models);
 *  console-only setup, no graphics, SPICE etc. (easy to add if you want);
 *  pass-through networking enabled (so you can apt-get from the guest, etc.);
 *  [cloud-init `NoCloud` data source](https://cloudinit.readthedocs.io/en/latest/topics/datasources/nocloud.html) set up, to provide the initial machine name, ubuntu user's password etc.
@@ -23,7 +23,7 @@ Just before we dive in, a brief introduction to terminology may be in order. KVM
 
 ## Downloading the Target Image and UEFI BIOS
 
-Begin with your `gentoo-on-rpi3-64bit` system booted to the graphical desktop, with network connectivity established.
+Begin with your `gentoo-on-rpi-64bit` system booted to the graphical desktop, with network connectivity established.
 
 Then, open a terminal, and working as the regular user (`demouser`), issue:
 
@@ -51,7 +51,7 @@ demouser@pi64 ~/qemu-test $ wget -c https://cloud-images.ubuntu.com/bionic/curre
 
 The exact size of this image will depend upon what is 'current' when you try it, of course, but at the time of writing it was ~300MiB, so the above download may take a little time, depending on the speed of your network connection.
 
-Also note that although the image is already in [QEMU QCOW2](https://en.wikipedia.org/wiki/Qcow) format, we *won't* use it for booting directly, as we may want to start various fresh instances (and the copy we boot will be modified once used, since it encapsulates a writeable root filesystem). Instead, we'll make a copy, using this image as the basis. The gentoo-on-rpi3-64bit image [already contains](https://github.com/sakaki-/gentoo-on-rpi3-64bit/blob/48d5af3af50a396fce10eb579312ef73ee69f971/reference/world-all-packages#L45) `app-emulation/qemu` pre-installed, so issue:
+Also note that although the image is already in [QEMU QCOW2](https://en.wikipedia.org/wiki/Qcow) format, we *won't* use it for booting directly, as we may want to start various fresh instances (and the copy we boot will be modified once used, since it encapsulates a writeable root filesystem). Instead, we'll make a copy, using this image as the basis. The gentoo-on-rpi-64bit image [already contains](https://github.com/sakaki-/gentoo-on-rpi-64bit/blob/48d5af3af50a396fce10eb579312ef73ee69f971/reference/world-all-packages#L45) `app-emulation/qemu` pre-installed, so issue:
 
 ```console    
 demouser@pi64 ~/qemu-test $ qemu-img create -f qcow2 -b bionic-server-cloudimg-arm64.img bionic-image-01.img
@@ -90,7 +90,7 @@ These files (when suitably packaged) will instruct cloud-init to:
 
 > More sophisticated configs are possible of course (setting up public keys for `ssh` login etc.) but this isn't a tutorial on `cloud-init`, so we won't use them ^-^
 
-Next, to be able to package the config data, we need a utility called `mkisofs`; this is part of the `app-cdr/cdrtools` package (covered by `virtual/cdrtools`), which is not shipped with the gentoo-on-rpi3-64bit image by default, but *is* available on the binhost. So to install it, issue:
+Next, to be able to package the config data, we need a utility called `mkisofs`; this is part of the `app-cdr/cdrtools` package (covered by `virtual/cdrtools`), which is not shipped with the gentoo-on-rpi-64bit image by default, but *is* available on the binhost. So to install it, issue:
 
 ```console    
 demouser@pi64 ~/qemu-test $ sudo emerge --verbose  --noreplace virtual/cdrtools
@@ -112,7 +112,7 @@ bionic-image-01.img  meta-data                         user-data
 
 ## Booting the Target Image under QEMU with KVM
 
-That's the preparation over, we can now boot the image! Make sure your RPi3 isn't too heavily loaded, then run (still as the regular user, in the `qemu-test` directory):
+That's the preparation over, we can now boot the image! Make sure your RPi3/4 isn't too heavily loaded, then run (still as the regular user, in the `qemu-test` directory):
 
 ```console
 demouser@pi64 ~/qemu-test $ qemu-system-aarch64 -M virt -cpu host \
@@ -128,6 +128,7 @@ Most of these options should be self explanatory (see the [QEMU docs](https://qe
 *  allocate 256MiB of memory and restrict to two processors, no graphics (second line); and
 *  turn on KVM acceleration (last line) and specify the `host` cpu type (which requires it; first line).
 
+> If you are running on a 2GiB or 4GiB RPi4, feel free to allocate more than 256MiB of memory in the above.
 
 If you see a `grub` boot screen displayed, just press <kbd>Enter</kbd> to continue. A small number of error messages may also be shown, but after a few seconds the bionic image should start booting; you will see its kernel output followed by standard `systemd` traces, printed to the same console window in which you issued the above `qemu-system-aarch64` call.
 

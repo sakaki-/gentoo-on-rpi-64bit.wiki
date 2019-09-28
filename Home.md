@@ -5,19 +5,20 @@ Please feel free to modify existing content, or to add new pages of your own!
 ## Instructions, Tips and Tricks
 
 * [[Set Up your Gentoo PC for Cross-Compilation with crossdev]]
+    * [[Build an RPi4 64bit Kernel on your crossdev PC]]
     * [[Build an RPi3 64bit Kernel on your crossdev PC]]
     * [[Set Up your crossdev PC for Distributed Compilation with distcc]]
-        * [[Set Up your RPi3 as a distcc Client]]
+        * [[Set Up your RPi as a distcc Client]]
 * [[Running 32 bit Raspbian Packages on your 64 bit Gentoo System]]
 * [[Build aarch64 Packages on your PC, with User-Mode QEMU and binfmt_misc]]
-* [[Effective Benchmarking on your 64 bit RPi3 System]]
+* [[Effective Benchmarking on your 64 bit RPi System]]
 * [[Create a Slimmed Down Version of the Image]]
 * [[Improve Swap Perfomance on your RPi3]]
-* [[Run Another OS on your RPi3 as a Virtualized QEMU Guest under KVM]]
+* [[Run Another OS on your RPi as a Virtualized QEMU Guest under KVM]]
     * [[ Adding a GUI to your QEMU KVM Guest OS ]]
-* [[Run a Remote VNC Desktop on your RPi3]]
-* [[Access your RPi3's Desktop Remotely from a Windows Box via RDP]]
-* [[Using the RPi3's Video Codecs and Camera Module]]
+* [[Run a Remote VNC Desktop on your RPi]]
+* [[Access your RPi's Desktop Remotely from a Windows Box via RDP]]
+* [[Using the RPi's Video Codecs and Camera Module]]
 
 _Link created pages here!_
 

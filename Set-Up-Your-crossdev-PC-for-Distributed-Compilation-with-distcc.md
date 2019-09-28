@@ -4,7 +4,7 @@ Let the RPi3 use your PC's `crossdev` remotely, via [`distcc`](https://code.goog
 
 This guide assumes that you have already set up `crossdev` on your PC (and then used it to create an `aarch64-unknown-linux-gnu` toolchain), per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
 
-It would also be sensible to try [[building an RPi3-compatible 64bit kernel on your PC|Build an RPi3 64bit Kernel on your crossdev PC]] beforehand, to make sure that everything really is working correctly.
+It would also be sensible to try [[building an RPi4-compatible 64bit kernel|Build an RPi4 64bit Kernel on your crossdev PC]], or [[RPi3-compatible 64bit kernel|Build an RPi3 64bit Kernel on your crossdev PC]] on your PC beforehand, to make sure that everything really is working correctly.
 
 ## Making your PC a distcc Server
 

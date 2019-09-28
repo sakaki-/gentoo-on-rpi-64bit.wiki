@@ -2,19 +2,19 @@ Several methods to run GUI-based applications on your guest OS, to improve produ
 
 ## Prerequisites
 
-This guide assumes that you have already set up a *console-based* QEMU KVM guest OS and got this to run successfully on your 64-bit Gentoo RPi3, per [[these instructions|Run Another OS on your RPi3 as a Virtualized QEMU Guest under KVM]]. So, if you haven't yet, please do this first, before proceeding.
+This guide assumes that you have already set up a *console-based* QEMU KVM guest OS and got this to run successfully on your 64-bit Gentoo RPi4 (or RPi3), per [[these instructions|Run Another OS on your RPi as a Virtualized QEMU Guest under KVM]]. So, if you haven't yet, please do this first, before proceeding.
 
 As before, we'll be targetting:
 
 * an Ubuntu aarch64 18.04 Server LTS ["cloud" image](https://cloud-images.ubuntu.com/) as guest, on
-* a [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) host.
+* a [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) host.
 
-> You can of course adapt these instructions to your own requirements (most other 64-bit aarch64 OSes can be switched in as the guest, and you could use a non-Gentoo host if you wished, provided it has [KVM support](https://github.com/sakaki-/bcmrpi3-kernel-bis/blob/master/vs_bcmrpi3_config.diff) 
+> You can of course adapt these instructions to your own requirements (most other 64-bit aarch64 OSes can be switched in as the guest, and you could use a non-Gentoo host if you wished, provided it has [KVM support](https://github.com/sakaki-/bcm2711-kernel-bis/blob/master/vs_bcm2711_config.diff) 
 in its kernel.
 
 ## Connecting to the QEMU Guest OS over `ssh`
 
-To begin, if you're *currently* running the guest VM, shut it down (you can do so by running `sudo shutdown` as the ubuntu user). Next, restart it by issuing the following (as your regular user `demouser`, working on the gentoo-on-rpi3-64bit image booted on an RPi3 B or B+) from a console in the `/home/demouser/qemu-test` directory:
+To begin, if you're *currently* running the guest VM, shut it down (you can do so by running `sudo shutdown` as the ubuntu user). Next, restart it by issuing the following (as your regular user `demouser`, working on the gentoo-on-rpi-64bit image booted on an RPi3 B or B+) from a console in the `/home/demouser/qemu-test` directory:
 
 ```console
 demouser@pi64 ~/qemu-test $ qemu-system-aarch64 -M virt -cpu host \
@@ -32,11 +32,12 @@ This is almost the same as last time, but with two changes:
 
 * We have allocated more memory (384MiB vs 256MiB) to the guest, a bare minimum to run a GUI; and
 * We have requested QEMU forward port 5555/tcp on the host to port 22/tcp on the guest; this will allow us to connect via ssh.
- 
+
+> If running on a 2GiB or 4GiB RPi4, feel free to allocate more than 384MiB of memory in the above command; the emulated system will peform significantly better if you do.
 
 As before, once this is run, the guest will start up (you may need to press <kbd>Enter</kbd> a few times at the GRUB boot stage). A minute or so later you should see an Ubuntu login prompt (in the same terminal as you issued the `qemu-system-aarch64` command, since `-nographic` was specified).
 
-Now open a new terminal window on your gentoo-on-rpi3-64bit desktop, and (as `demouser`) issue:
+Now open a new terminal window on your gentoo-on-rpi-64bit desktop, and (as `demouser`) issue:
 
 ```console
 demouser@pi64 ~/qemu-test $ ssh -p 5555 ubuntu@127.0.0.1
@@ -80,7 +81,7 @@ This is a highly efficient way to use the guest's GUI applications, since only o
 
 So, while X11 forwarding is handy to keep in mind for quick one-off access to individual apps, let's next put together a full "remote desktop" for our guest.
 
-There are various ways to approach this issue, but since QEMU on aarch64 on the RPi3 does not currently support the QXL paravirtual graphics card (which would be the default route on x86_64), we'll instead run a virtual framebuffer (`Xvfb`)-backed X11 server on the guest, run a lightweight desktop on that (`xfce4`), and forward the resulting (otherwise invisible) desktop to the host via [VNC](https://en.wikipedia.org/wiki/Vnc).
+There are various ways to approach this issue, but since QEMU on aarch64 on the RPi4/3 does not currently support the QXL paravirtual graphics card (which would be the default route on x86_64), we'll instead run a virtual framebuffer (`Xvfb`)-backed X11 server on the guest, run a lightweight desktop on that (`xfce4`), and forward the resulting (otherwise invisible) desktop to the host via [VNC](https://en.wikipedia.org/wiki/Vnc).
 
 OK, to begin, install the necessary software on your guest. Running as the `ubuntu` user, within the `ssh` terminal again, issue:
 
@@ -102,7 +103,7 @@ and let this run to completion (it will take a while, downloading ~80MiB of arch
 
 Once the above has completed, you can start `xfce4` on your guest! 
 
-Begin by creating an X11 virtual framebuffer on display `:1`, and putting it into the background. We'll make this 800 x 600 pixels at 24-bit depth, you can vary this as desired (but don't go crazy, there isn't a lot of memory to play with here ^-^). Working as the ubuntu user in the `ssh` terminal, issue:
+Begin by creating an X11 virtual framebuffer on display `:1`, and putting it into the background. We'll make this 800 x 600 pixels at 24-bit depth, you can vary this as desired (but don't go crazy, there isn't a lot of memory to play with here, unless you have a 2GiB or 4GiB RPi4 ^-^). Working as the ubuntu user in the `ssh` terminal, issue:
 
 ```console
 ubuntu@kvm-bionic:~$ export DISPLAY=:1
@@ -133,7 +134,7 @@ With that done, you now have an `xfce4` desktop running over an X11 server on th
 
 We're almost there now, but two problems remain.
 
-The first issue is that the [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image does not ship with a VNC client pre-installed. Fortunately, [`net-misc/tigervnc`](https://packages.gentoo.org/packages/net-misc/tigervnc) is available on the binhost (as a binary package). To install it, issue (as the `demouser` user on a terminal in the host desktop):
+The first issue is that the [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image does not ship with a VNC client pre-installed. Fortunately, [`net-misc/tigervnc`](https://packages.gentoo.org/packages/net-misc/tigervnc) is available on the binhost (as a binary package). To install it, issue (as the `demouser` user on a terminal in the host desktop):
 
 ```console
 demouser@pi64 ~/qemu-test $ sudo emerge --verbose --noreplace net-misc/tigervnc
@@ -161,7 +162,7 @@ All that remains is to open a viewer! Still working as `demouser`, in the same h
 demouser@pi64 ~/qemu-test $ vncviewer 127.0.0.1:5910 &>/dev/null&
 ```
 
-And with luck (and [OOM-killer](https://www.memset.com/docs/additional-information/oom-killer/) permitting ^-^) a window should open on the host, showing the guest desktop. Here's a screenshot of one of my [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) RPi3's, on which the above steps have been run:
+And with luck (and [OOM-killer](https://www.memset.com/docs/additional-information/oom-killer/) permitting ^-^) a window should open on the host, showing the guest desktop. Here's a screenshot of one of my [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) RPi3's, on which the above steps have been run:
 
 ![https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/kvm-bionic-vnc.png](https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/kvm-bionic-vnc.png)
 
@@ -180,6 +181,8 @@ Have fun ^-^
 
 ## Some Closing Thoughts
 
-There is the small question of why any sane person would *want* to do any of this in the first place, of course ^-^. It is perfectly possible to chroot most guest systems (even [32-bit guest on a 64-bit host](https://github.com/sakaki-/gentoo-on-rpi3-64bit/wiki/Running-32-bit-Raspbian-Packages-on-your-64-bit-Gentoo-System)), provided you are comfortable sharing a kernel, and there aren't any init system-expectation mismatches. KVM does provide pretty strong isolation I suppose, so if you had a server component you wanted to absolutely lock down (`tor`, for example) you could put it in a firejail chroot on a hardened guest OS, and then pipe traffic to it from the host... mostly though, on such a resource-limited system as the RPi3, it's for fun ^-^
+There is the small question of why any sane person would *want* to do any of this in the first place, of course ^-^. It is perfectly possible to chroot most guest systems (even [32-bit guest on a 64-bit host](https://github.com/sakaki-/gentoo-on-rpi-64bit/wiki/Running-32-bit-Raspbian-Packages-on-your-64-bit-Gentoo-System)), provided you are comfortable sharing a kernel, and there aren't any init system-expectation mismatches. KVM does provide pretty strong isolation I suppose, so if you had a server component you wanted to absolutely lock down (`tor`, for example) you could put it in a firejail chroot on a hardened guest OS, and then pipe traffic to it from the host... mostly though, on such a resource-limited system as the RPi3, it's for fun ^-^
+
+On the higher-memory (2 and 4 GiB) RPi**4** models, however, running a guest OS via KVM can make good sense.
 
 One other point: forcing the X11 and VNC interaction over an `ssh` tunnel locally will involve encryption / decryption overhead. If you wanted to do the above in a production system, it'd be better to set up another virtual network card on QEMU shared by the host and guest, and vector traffic over that. Or use a paravirtualized graphics card (but unfortunately these don't seem to be available for vc4 / aarch64 at present, although I'd be happy to be proven wrong on that point).

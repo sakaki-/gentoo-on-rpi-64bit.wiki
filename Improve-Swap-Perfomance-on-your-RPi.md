@@ -1,8 +1,8 @@
-Move swap off your rootfs, and improve performance of your RPi3 under load!
+Move swap off your rootfs, and improve performance of your RPi under load!
 
 ## Introduction
 
-As shipped, the [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) image utilizes, for convenience, a small [swapfile](https://wiki.archlinux.org/index.php/swap) on the system's root partition (at `/var/cache/swap/swap1`). However, if you use your RPi3 for memory-intensive tasks, such as large package compiles, you may find that when configured in this manner swap paging slows your system significantly (as RPi3s only have 1GiB of physical memory, and it is easy for the I/O to a single device to become congested).
+As shipped, the [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image utilizes, for convenience, a small [swapfile](https://wiki.archlinux.org/index.php/swap) on the system's root partition (at `/var/cache/swap/swap1`). However, if you use your RPi4/3 for memory-intensive tasks, such as large package compiles, you may find that when configured in this manner swap paging slows your system significantly (as RPi3s, and entry-level RPi4's, only have 1GiB of physical memory, and it is easy for the I/O to a single device to become congested).
 
 To improve performance, you can set up a **dedicated swap device** on a _different_ bus from your image's root filing system (rootfs). So, for example, if you have your image on a microSD card, you could set up a swap on USB stick (and vice versa). With this done, you can safely turn off your original rootfs swapfile (and delete it, to save space).
 
@@ -12,9 +12,9 @@ The process involved isn't difficult, and takes only a few minutes! In this shor
 
 > NB: in what follows, I'm going to assume you boot from (and have your rootfs on) microSD card, so you will want your swap device on USB. Obviously, adapt as necessary if you boot from (and have rootfs on) a USB-based device.
 
-Select a high quality USB stick to use as your dedicated swap device (this doesn't need to be very high capacity - 4GB is more than adequate for most RPi3 workloads). Devices with a small physical form factor may be easier to manage, as you will not safely be able to remove them from your RPi3 when in use. Ensure that there is no important data currently on the device - it will be **wiped** by the following process.
+Select a high quality USB stick to use as your dedicated swap device (this doesn't need to be very high capacity - 4GB is more than adequate for most RPi workloads, particularly on the 2GiB and 4GiB RPi4 variants). Devices with a small physical form factor may be easier to manage, as you will not safely be able to remove them from your RPi when in use. Ensure that there is no important data currently on the device - it will be **wiped** by the following process.
 
-Insert the stick into your RPi3, and determine its allocated device path, by using `lsblk`, `dmesg | tail`, the <kbd>Applications</kbd>&rarr;<kbd>Accessories</kbd>&rarr;<kbd>Disks</kbd> app, or similar. The device path will be something like `/dev/sda`, `/dev/sdb` etc (depending on what other storage devices you have attached to the USB ports of your RPi3). If the target device already contains partitions, you may see icons for these appear in 'translucent' form on your desktop shortly after you plug it in, but do _not_ click on them, as we want all such partitions to remain unmounted.
+Insert the stick into your RPi, and determine its allocated device path, by using `lsblk`, `dmesg | tail`, the <kbd>Applications</kbd>&rarr;<kbd>Accessories</kbd>&rarr;<kbd>Disks</kbd> app, or similar. The device path will be something like `/dev/sda`, `/dev/sdb` etc (depending on what other storage devices you have attached to the USB ports of your RPi). If the target device already contains partitions, you may see icons for these appear in 'translucent' form on your desktop shortly after you plug it in, but do _not_ click on them, as we want all such partitions to remain unmounted.
 
 > If you are creating swap on a _microSD_ card instead, its device path will almost certainly be `/dev/mmcblk0` (but you should always check to make sure).
 
@@ -100,9 +100,9 @@ demouser@pi64 ~ $ sudo rc-update del rpi3-expand-swap default
 
 ## <a id="testing_use"></a>Testing and Use
 
-With your swap device set up, you should now reboot your RPi3, to ensure that it is properly activated (via `/etc/fstab`) at startup.
+With your swap device set up, you should now reboot your RPi, to ensure that it is properly activated (via `/etc/fstab`) at startup.
 
-To do so, once your RPi3 comes back up, open a terminal window and issue:
+To do so, once your RPi4/3 comes back up, open a terminal window and issue:
 
 ```console
 demouser@pi64 ~ $ readlink --canonicalize /dev/disk/by-uuid/4095c55e-f703-460e-bf7a-df83c6a32452

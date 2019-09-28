@@ -4,13 +4,13 @@ Install 32-bit apps from Raspbian, and run them alongside your Gentoo 64-bit one
 
 As the 64-bit ARM architecture is still in its early phases with Gentoo, you may sometimes find yourself wishing you could just install and run a particular 32-bit package from Raspbian, if it has not yet been added to the Gentoo `arm64` tree.
 
-Well, the good news is you can, while still running your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) system, since mixed-mode userland is permitted on ARMv8! In this tutorial, I'll show you how to set it up &mdash; the process involved isn't difficult ^-^
+Well, the good news is you can, while still running your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) system, since mixed-mode userland is permitted on ARMv8! In this tutorial, I'll show you how to set it up &mdash; the process involved isn't difficult ^-^
 
 ### A 32-Bit Userland Library Set is Needed
 
-Now, since as shipped, your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) system is not "multilib" (i.e., contains only 'pure' 64-bit libraries), but the [ARMv8 spec requires](https://community.arm.com/processors/f/discussions/3330/how-aarch32-bit-applications-will-be-supported-on-aarch64?ReplyFilter=Answers&ReplySortBy=Answers&ReplySortOrder=Descending) that a 32-bit app _must_ have access to _32-bit versions_ of all its library dependencies, we'll square the circle by first setting up a 'donor' 32-bit system image on USB (in this case, Raspbian Lite). We'll then `chroot` into it from our 64-bit Gentoo environment when we need to install or run Raspbian 32-bit packages. Apps (even, as we'll see, desktop apps) can be launched from the Raspbian `chroot`, and run happily (as first-class citizens) alongside 64-bit apps on your Gentoo system.
+Now, since as shipped, your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) system is not "multilib" (i.e., contains only 'pure' 64-bit libraries), but the [ARMv8 spec requires](https://community.arm.com/processors/f/discussions/3330/how-aarch32-bit-applications-will-be-supported-on-aarch64?ReplyFilter=Answers&ReplySortBy=Answers&ReplySortOrder=Descending) that a 32-bit app _must_ have access to _32-bit versions_ of all its library dependencies, we'll square the circle by first setting up a 'donor' 32-bit system image on USB (in this case, Raspbian Lite). We'll then `chroot` into it from our 64-bit Gentoo environment when we need to install or run Raspbian 32-bit packages. Apps (even, as we'll see, desktop apps) can be launched from the Raspbian `chroot`, and run happily (as first-class citizens) alongside 64-bit apps on your Gentoo system.
 
-> Advanced users are of course free to select any distro and configuration they like (e.g. an Arch Linux system contained within a subdirectory of the main Gentoo root, on the same drive, etc.). I have chosen to use a Raspbian Lite image (written to a separate drive) here as the 'donor', since it is a popular distribution for the RPi3 (using the 'Lite' variant, since the desktop is already supplied by the 64-bit 'host'). Placing its filesystem on a separate drive makes it easy for users to write the image, and also makes it possible to boot the image standalone, to ensure its initial setup has properly completed (root partition expanded etc.) prior to using it as a 'donor'.
+> Advanced users are of course free to select any distro and configuration they like (e.g. an Arch Linux system contained within a subdirectory of the main Gentoo root, on the same drive, etc.). I have chosen to use a Raspbian Lite image (written to a separate drive) here as the 'donor', since it is a popular distribution for the RPi4/3 (using the 'Lite' variant, since the desktop is already supplied by the 64-bit 'host'). Placing its filesystem on a separate drive makes it easy for users to write the image, and also makes it possible to boot the image standalone, to ensure its initial setup has properly completed (root partition expanded etc.) prior to using it as a 'donor'.
 
 ## Downloading, Writing and Booting a Baseline USB 32-bit Raspbian Lite Image
 
@@ -24,11 +24,13 @@ Once you have it downloaded, write it to an (unused) USB stick (2GB minimum, be 
 
 The writing process should take no more than around 15 minutes to complete.
 
-## <a id="enable_usb_boot"></a>Configuring your RPi3 to Boot from USB
+## <a id="enable_usb_boot"></a>Configuring your RPi to Boot from USB
 
 Next, you'll need to configure your RPi3 to boot from USB.
 
 > Don't worry: micro SD card booting will _still_ be supported, and will always be tried first, even when your RPi3 is configured in this way, so you won't lose any functionality.
+
+> USB boot is not yet supported on the RPi4, but will be soon.
 
 For the RPi3 Model **B+**, you don't need to do anything! The necessary one time programmable fuse has [already been set](https://www.raspberrypi.org/forums/viewtopic.php?p=1301475#p1301475) at the factory, so proceed directly to the [next step](#booting_raspbian) now.
 
@@ -44,7 +46,7 @@ Once you have added the line and saved the file, reboot your RPi3 B (still runni
 
 ## <a id="booting_raspbian"></a>Booting 32-bit Raspbian Once, for Initialization Purposes
 
-Next, shutdown your RPi3, and then disconnect the power. Remove your current [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) micro SD card (leaving the slot empty), and plug in the USB stick you just wrote the Raspbian image to (you can use any of the Pi's four USB ports, it doesn't matter).
+Next, shutdown your RPi, and then disconnect the power. Remove your current [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) micro SD card (leaving the slot empty), and plug in the USB stick you just wrote the Raspbian image to (you can use any of the Pi's four USB ports, it doesn't matter).
 
 With that done, reconnect the power. The RPi3 should now boot Raspbian Lite off of the USB stick (since this contains a valid bootable image, the OTP fuse bit is set, and the micro SD slot on the board is currently empty).
 
@@ -58,11 +60,11 @@ When this appears, log in as the `pi` user (password, `raspberry`), and then imm
 pi@raspberrypi:~ $ sudo poweroff
 ```
 
-Once the shutdown has completed, your 32-bit Raspbian 'donor' image is ready for use! Remove the power cable from the RPi3, then remove the Raspbian USB stick.
+Once the shutdown has completed, your 32-bit Raspbian 'donor' image is ready for use! Remove the power cable from the RPi, then remove the Raspbian USB stick.
 
 ## <a id="reboot_and_mount"></a>Rebooting into 64-bit Gentoo, and Mounting the 32-bit Image
 
-Re-insert your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) micro SD card, and apply power.
+Re-insert your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) micro SD card, and apply power.
 
 Once your system has booted up into the Xfce4 desktop, open a terminal, and become root:
 
@@ -73,7 +75,7 @@ pi64 ~ #
 
 > Unless you have changed the default configuration, the above command will _not_ require a password.
 
-Next, insert the Raspbian USB stick (into any of the RPi3's USB ports). You should see translucent `rootfs` and `boot` icons appear on the desktop, but **don't** click on them at this stage. Instead, we'll mount the Raspbian root partition ('rootfs') manually, at a known location. Working as root at the terminal, issue
+Next, insert the Raspbian USB stick (into any of the RPi's USB ports). You should see translucent `rootfs` and `boot` icons appear on the desktop, but **don't** click on them at this stage. Instead, we'll mount the Raspbian root partition ('rootfs') manually, at a known location. Working as root at the terminal, issue
 
 ```console
 pi64 ~ # mkdir -pv /mnt/raspbian
@@ -182,7 +184,7 @@ Nevertheless, you can do much more than that! As we are `chroot`ed inside a full
 
 For starters, since this is a full 32-bit OS (hosted by our 64-bit kernel) we can do all the usual package maintenance operations.
 
-So, (assuming you have a working network connection on your 'outer' RPi3 system) we can begin by updating our Raspbian repo metadata, using the familiar command:
+So, (assuming you have a working network connection on your 'outer' RPi system) we can begin by updating our Raspbian repo metadata, using the familiar command:
 
 ```console
 pi@chroot-32:~$ sudo apt-get update -y
@@ -208,7 +210,7 @@ pi@chroot-32:~$ lazarus-ide &>/dev/null&
 
 And the 32-bit IDE should start up, displaying on your 'outer', 64-bit system desktop:
 
-<img src="https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/gen64-rasp32.jpg" alt="gentoo-on-rpi3-64bit with 32-bit Raspbian chroot (screenshot)" width="960px"/>
+<img src="https://raw.githubusercontent.com/sakaki-/resources/master/raspberrypi/pi3/gen64-rasp32.jpg" alt="gentoo-on-rpi-64bit with 32-bit Raspbian chroot (screenshot)" width="960px"/>
 
 There is nothing 'magic' about this 32-bit `lazarus-ide` process: as you can see in the above screenshot, it appears within the task manager on the main desktop (provided this is set to show processes from all users), along with processes from e.g., the 64-bit Firefox Quantum instance.
 

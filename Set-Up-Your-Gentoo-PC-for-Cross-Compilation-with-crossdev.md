@@ -2,7 +2,7 @@ Leverage the power of your PC as a cross-compilation tool for your RPi3!
 
 ## Introduction
 
-If you have a PC running Gentoo Linux, you can easily [set it up](https://github.com/olsonbg/crossdev-gentoo) for cross-compilation using the [`crossdev`](https://wiki.gentoo.org/wiki/Embedded_Handbook/General/Creating_a_cross-compiler) tool: it can build RPi3-compatible binaries _much_ faster than the RPi3 itself can. For example, you can compile a (64-bit) kernel for your RPi3 in around 10 minutes on a modern PC.
+If you have a PC running Gentoo Linux, you can easily [set it up](https://github.com/olsonbg/crossdev-gentoo) for cross-compilation using the [`crossdev`](https://wiki.gentoo.org/wiki/Embedded_Handbook/General/Creating_a_cross-compiler) tool: it can build RPi4/RPi3-compatible binaries _much_ faster than the RPi3 itself can. For example, you can compile a (64-bit) kernel for your RPi3 in around 10 minutes on a modern PC.
 
 It isn't hard to set up - all the steps you'll need are provided in this guide.
 
@@ -76,5 +76,5 @@ gentoo_pc ~ # source /etc/profile
 ## Next Steps
 
 Now that you have a toolchain, you can make use of it to:
-* compile a 64-bit RPi kernel directly on your PC (see [[this guide|Build an RPi3 64bit Kernel on your crossdev PC]]); and
+* compile a 64-bit RPi kernel directly on your PC (see [[this guide|Build an RPi4 64bit Kernel on your crossdev PC]] for the RPi4, and [[this one|Build an RPi3 64bit Kernel on your crossdev PC]] for the RPi3); and
 * set up `distcc` so that your PC can act as a distributed compilation server for your RPi3 (see [[this guide|Set Up Your crossdev PC for Distributed Compilation with distcc]]).

@@ -1,5 +1,7 @@
 Build a 64-bit kernel for your Raspberry Pi 3 in minutes, using your `crossdev` PC!
 
+> For instructions on building an RPi**4** compatible kernel instead, please see my instructions [[here|Build an RPi4 64bit Kernel on your crossdev PC]].
+
 ## Prerequisites
 
 This guide assumes that you have already set up `crossdev` on your PC (and then used it to create a stable-branch `aarch64-unknown-linux-gnu` toolchain), per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
@@ -65,6 +67,11 @@ Lastly, copy over the modules:
 ```console
 gentoo_pc linux # make ARCH=arm64 CROSS_COMPILE=aarch64-unknown-linux-gnu- modules_install INSTALL_MOD_PATH="/mnt/piroot"
 gentoo_pc linux # cd
+```
+
+and build metadata:
+```console
+gentoo_pc linux # cp -v Module.symvers System.map /mnt/piboot/
 ```
 
 > Note that we **don't** do a `make firmware_install` here, since that build target [has been dropped](http://lkml.iu.edu/hypermail/linux/kernel/1709.1/04650.html) for >= 4.14.

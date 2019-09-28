@@ -1,14 +1,14 @@
-Run benchmarks on your RPi3 at full speed!
+Run benchmarks on your RPi 4 (or RPi 3) at full speed!
 
 ## Introduction
 
-If you would like to run **benchmarks** on your [gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit) system, I recommend doing so **from the command line, with no GUI running**, where possible. That's because there is a small, but non-zero, CPU-load incurred in maintaining and rendering the supplied Xfce4 desktop, which can negatively impact recorded benchmark results.
+If you would like to run **benchmarks** on your [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) system, I recommend doing so **from the command line, with no GUI running**, where possible. That's because there is a small, but non-zero, CPU-load incurred in maintaining and rendering the supplied Xfce4 desktop, which can negatively impact recorded benchmark results.
 
 > NB: if you are running a test that _requires_ a desktop, such as a GL benchmark, the below will obviously not apply. However, in such a case, please see [these later notes](#graphical_benchmarks) instead.
 
 ## Temporarily Disabling the Desktop, and Periodic Tasks
 
-Fortunately, it's easy to temporarily turn off the GUI (and other periodic maintenance tasks), whilst your benchmark is running. To do so, first ensure your benchmark is compiled and ready to run. Then, open a console, and issue:
+Fortunately, it's easy to *temporarily* turn off the GUI (and other periodic maintenance tasks), whilst your benchmark is running. To do so, first ensure your benchmark is compiled and ready to run. Then, open a console, and issue:
 
 ```console
 demouser@pi64 ~ $ sudo rc-update del xdm default

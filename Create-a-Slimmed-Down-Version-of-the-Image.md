@@ -6,6 +6,8 @@ The [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image 
 
 While this is convenient for new users, you may wish to create a "slimmed-down" system, so that e.g. `genup` runs are faster, and the image size overall is reduced.
 
+> Note that as of v1.5.1, a 'lite' image variant - which boots to a CLI, rather than a GUI - is available for **direct download**, which can save time if you have come to these instructions wanting to e.g. build up a server. For further details, please see the [main project page](https://github.com/sakaki-/gentoo-on-rpi-64bit).
+
 Accordingly, in this tutorial I will cover two scenarios:
 1. removing some, or all, of the supplied graphical apps, but leaving the desktop intact; and
 2. removing the desktop too, resulting in a textual-console system (suitable for e.g. deploying a headless server).
@@ -50,7 +52,7 @@ When that finishes, reboot to double-check all is well and that the GUI still co
 
 ## <a id="textual_login"></a> Option 2: Remove Xfce4 and Migrate to a Textual Console System
 
-To purge the GUI desktop (and apps) from your system completely, useful if e.g., you want to maintain a headless server, is also straighforward.
+To purge the GUI desktop (and apps) from your system completely, useful if e.g., you want to maintain a headless server, is also straightforward.
 
 Begin by following the steps in [option 1, above](#retain_xfce4), but remove _all_ lines in `/var/lib/portage/world`, except for `dev-embedded/rpi-64bit-meta` (which must be retained).
 
@@ -65,10 +67,10 @@ demouser@pi64 ~ $ sudo mousepad /etc/portage/package.use/rpi-64bit-meta &>/dev/n
 And edit that file, so that at the bottom you have as the only _uncommented_ line (all lines starting with `#` in this file are comments, and may safely be retained):
 
 ```ini
-dev-embedded/rpi-64bit-meta -xfce
+dev-embedded/rpi-64bit-meta -xfce -core
 ```
 
-Save, and exit mousepad. Next, re-emerge the meta-package. This will 'untether' Xfce4 and all its (non-core) dependencies (but they will still be installed, for the moment - it's just that their reference count will now be zero):
+Save, and exit mousepad. Next, re-emerge the meta-package. This will 'untether' Xfce4 and all its (non-`innercore`) dependencies (but they will still be installed, for the moment - it's just that their reference count will now be zero):
 
 ```console
 demouser@pi64 ~ $ sudo emerge -v rpi-64bit-meta
