@@ -19,6 +19,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Run a Remote VNC Desktop on your RPi]]
 * [[Access your RPi's Desktop Remotely from a Windows Box via RDP]]
 * [[Using the RPi's Video Codecs and Camera Module]]
+* [[Setup a Simple X11 Desktop Environment on the Lite Image]]
 
 _Link created pages here!_
 
