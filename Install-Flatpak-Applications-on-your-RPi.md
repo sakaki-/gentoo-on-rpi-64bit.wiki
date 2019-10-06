@@ -1,4 +1,4 @@
-Install standalone, pre-compiled Flatpak apps on your Gentoo RPi!
+Install standalone, pre-compiled Flatpak apps on your Gentoo RPi4 (or RPi3)!
 
 ## Introduction
 
