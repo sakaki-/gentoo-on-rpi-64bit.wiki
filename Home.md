@@ -1,4 +1,4 @@
-Welcome to the `gentoo-on-rpi3-64bit` wiki!
+Welcome to the `gentoo-on-rpi-64bit` wiki!
 
 Please feel free to modify existing content, or to add new pages of your own!
 
