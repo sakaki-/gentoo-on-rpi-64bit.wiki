@@ -198,7 +198,7 @@ root@gentoo-pc ~ # mount -v -t vfat /dev/XXX1 /mnt/piroot/boot
 
 ### <a id="create_new_tmpdir"></a>Specify a Build Workspace on your Host PC (Optional)
 
-Then, _if_ your mounted rootfs is on a slow device like a microSD card, it makes sense to leverage the host PC's storage for Portage's `$TMPDIR` in the `chroot` (by default, `(/mnt/piroot)/var/tmp/portage`), since this is where all the build action will happen, so we want it as fast as possible (if your RPi3's image rootfs is on e.g. a fast SSD instead, you can safely [skip this step](#oneoff_sysroot_prep)).
+Then, _if_ your mounted rootfs is on a slow device like a microSD card, it makes sense to leverage the host PC's storage for Portage's `$TMPDIR` in the `chroot` (by default, `(/mnt/piroot)/var/tmp/portage`), since this is where all the build action will happen, so we want it as fast as possible (if your RPi's image rootfs is on e.g. a fast SSD instead, you can safely [skip this step](#oneoff_sysroot_prep)).
 
 Now, while it _is_ possible to simply bind-mount your host PC's `/var/tmp/portage` directory over `/mnt/piroot/var/tmp/portage` to achieve this goal, that can cause collisions to occur, should you try to simultaneously `emerge` the same package on the host and `chroot`. As such, it is better to create a dedicated work directory on the host PC, and mount that.
 
