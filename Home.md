@@ -21,6 +21,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Using the RPi's Video Codecs and Camera Module]]
 * [[Setup a Simple X11 Desktop Environment on the Lite Image]]
 * [[Install Flatpak Applications on your RPi]]
+* [[Set Up Dual Displays on your RPi4.md]]
 
 _Link created pages here!_
 
