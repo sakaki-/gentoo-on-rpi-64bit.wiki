@@ -11,7 +11,7 @@ Since the required steps are a little non-obvious, in this short article I'll ru
 
 You'll need a RPi4 B running the most recent 'full' copy of the [gentoo-on-rpi-64bit](https://github.com/sakaki-/gentoo-on-rpi-64bit) image (the image will of course work with the RPi3 B and B+, but dual HDMI ports are only provided starting from the model 4B). I'm going to assume you have performed a first boot, and have been able to log in as demouser (initial password `raspberrypi64`).
 
-Your system should then be powered to commence this tutorial.
+Your system should then be powered off to commence this tutorial.
 
 
 ## Setting up the Dual-Display Configuration
@@ -34,9 +34,9 @@ In my case, the maximal common resolution is 1920x1080, so I select this here (o
 
 Note that the display resolution is not _immediately_ changed by making this selection.
 
-> Tip: if very few modes are displayed (or only very low-resolution modes are shown) try changing the `HDMI group` (for example, from `CEA` to `DMT`, and try the mode dropdown again &mdash; there is no need to reboot.<br>On a very few monitors, modes that you _know_ are supported will fail to display. In that case, try selecting the `Override HDMI display's reported EDID data (if any)` and try again.
+> Tip: if very few modes are displayed (or only very low-resolution modes are shown) try changing the `HDMI group` (for example, from `CEA` to `DMT`), and try the mode dropdown again &mdash; there is no need to reboot.<br>On a very few monitors, modes that you _know_ are supported will fail to display. In that case, try selecting the `Override HDMI display's reported EDID data (if any)` and try again.
 
-With that done, click the `Second Display` tab, and then choose and appropriate `HDMI group` and `HDMI mode` there (the group doesn't need to match that of the primary display &mdash; although it does in this case &mdash; but the resolution and aspect ratio should be the same).
+With that done, click the `Second Display` tab, and then choose an appropriate `HDMI group` and `HDMI mode` there (the group doesn't need to match that of the primary display &mdash; although it does in this case &mdash; but the resolution and aspect ratio should be the same).
 
 For this example, I'm also selecting CEA, 1920x1080, 16x9 @ 60Hz for the secondary display (obviously, adapt for your use case):
 
