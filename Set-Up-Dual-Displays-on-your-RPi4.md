@@ -1,4 +1,4 @@
-Setup dual displays with a persistent-configuration, shared desktop on your Gentoo RPi4!
+Setup dual displays with a persistent configuration, shared desktop on your Gentoo RPi4!
 
 ## Introduction
 
