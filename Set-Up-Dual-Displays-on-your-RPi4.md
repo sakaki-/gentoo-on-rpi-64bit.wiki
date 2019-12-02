@@ -52,7 +52,7 @@ Assuming both displays are still showing a valid image, click `Yes, Keep Using M
 
 > Particularly if you have chosen one of the higher available resolutions, as here, you may find that your display is still using the original, lower resolution (for example, in my case both displays are still at 1024x768 post-reboot, even though 1920x1080 was selected in the `pyconfig_gen` dialog). That's fine, and you should still click `Yes, Keep Using Modified Version` when prompted &mdash; we'll fix up the resolution shortly (by selecting this resolution here, you will have 'unlocked' its use in `arandr` shortly).
 
-Next, open the `arnadr` tool, by clicking <kbd>Applications</kbd>&rarr;<kbd>Settings</kbd>&rarr;<kbd>RPi Config Tool</kbd>:
+Next, open the `arnadr` tool, by clicking <kbd>Applications</kbd>&rarr;<kbd>Settings</kbd>&rarr;<kbd>arandr</kbd>:
 
 ![The arandr tool with mirrored HDMI displays](https://github.com/sakaki-/resources/raw/master/raspberrypi/pi4/dual-screen-demo5.png)
 
