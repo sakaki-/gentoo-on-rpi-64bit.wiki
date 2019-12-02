@@ -2,7 +2,7 @@ Setup dual displays with a persistent configuration, shared desktop on your Gent
 
 ## Introduction
 
-Unlike its predecessor, the RPi4 includes support for dual HDMI displays. Using the bundled tools, it is possible to set up two monitors such that they both run in relatively high resolution, *and* share a common desktop &mdash; so you can drag windows from one screen to the other. Once you have things the way you like them (displays stacked vertically, horizontally etc.) you can persist the settings too, so they will automatically be applied for you at graphical login.
+Unlike its predecessor, the RPi4 includes support for dual HDMI displays. Using bundled tools, it is possible to set up two monitors such that they both run in relatively high resolution, *and* share a common desktop &mdash; so you can drag windows from one screen to the other. Once you have things the way you like them (displays stacked vertically, horizontally etc.) you can persist the settings too, so they will automatically be applied for you at graphical login.
 
 Since the required steps are a little non-obvious, in this short article I'll run through the process from end-to-end.
 
