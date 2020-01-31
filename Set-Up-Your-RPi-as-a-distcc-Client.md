@@ -38,7 +38,7 @@ Then, tell `distcc` where the server is; edit the file `/etc/distcc/hosts` (on t
 
 Next, edit the file `/etc/portage/make.conf` (on the RPi4/3), and append (or uncomment, if already present) the following line:
 ```
-FEATURES="${FEATURES} distcc distcc-pump"
+FEATURES="${FEATURES} distcc"
 ```
 That's it! You're now ready to roll.
 
