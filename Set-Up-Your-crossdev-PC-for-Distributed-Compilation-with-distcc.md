@@ -45,4 +45,4 @@ You should now be good to go on the server side of things!
 
 ## Next Steps
 
-You have the server setup, so next, you just need to configure your RPi3 to use it (the image already has the client software installed, so this is really quick to do). See [[these instructions|Set Up Your RPi3 as a distcc Client]] for details.
+You have the server setup, so next, you just need to configure your RPi3 to use it (the image already has the client software installed, so this is really quick to do). See [[these instructions|Set Up Your RPi as a distcc Client]] for details.
