@@ -10,7 +10,7 @@ It would also be sensible to try [[building an RPi4-compatible 64bit kernel|Buil
 
 This is straightforward. First, if you haven't already done so, install `distcc` on your PC. Issue:
 ```
-gentoo_pc ~ # emerge --ask -verbose sys-devel/distcc
+gentoo_pc ~ # emerge --ask --verbose sys-devel/distcc
 ```
 
 Next, you need to configure `distcc` appropriately for your subnet. In the below, I'll assume a `192.168.1.xxx` subnet; obviously, alter as appropiate.
