@@ -103,6 +103,11 @@ Leave the rest of the file as-is. Save the file, and exit the editor.
 
 > Tip: you can also uncomment and tweak the `VNC_OPTS` in this file, if you want to pass options to `vncserver`. For example, to change the default desktop dimensions of the virtual desktop, pass `-geometry <width>x<height>` here. You can get a overview of what's available by looking at `man vncserver`. We'll run with the default settings to get going, but feel free to revisit this later should you wish.
 
+In order for Qt applications to launch, you need to export your XAUTHORITY environment variable.  You can do this automatically by adding the the following line to the end of your `.bashrc` file.
+
+```console
+demouser@pi64 ~ $ echo "export XAUTHORITY=~/.Xauthority" >> ~/.bashrc
+```
 
 That's the basic configuration done!
 
