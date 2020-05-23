@@ -59,7 +59,7 @@ demouser@pi64 ~ $ ffmpeg -f video4linux2 -input_format mjpeg \
 The files will be named `test001.jpg`, `test002.jpg` etc, and the grab will stop automatically once 10 frames are captured.
 
 
-## Using the RPi4/3's Hardware Video Codecs
+## <a id="codecs"></a>Using the RPi4/3's Hardware Video Codecs
 
 To play back the video file captured above in a window, using the Pi's hardware h264 codec, issue:
 
