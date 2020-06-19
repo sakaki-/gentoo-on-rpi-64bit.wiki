@@ -1,5 +1,3 @@
-# Booting from a Hard Disk
-
 This is a list of instructions on how to install gentoo onto a hard disk for the Rpi4 using genpi64 as a basis. <br>
 This guide assumes you've already setup genpi64 on a SD card and are able to ssh or access the console over the network.
 
