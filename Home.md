@@ -23,6 +23,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Install Flatpak Applications on your RPi]]
 * [[Set Up Dual Displays on your RPi4]]
 * [[Booting from a Hard Disk]]
+* [[Using tmux]]
 
 _Link created pages here!_
 
