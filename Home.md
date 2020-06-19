@@ -22,6 +22,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Setup a Simple X11 Desktop Environment on the Lite Image]]
 * [[Install Flatpak Applications on your RPi]]
 * [[Set Up Dual Displays on your RPi4]]
+* [[Booting from a Hard Disk]]
 
 _Link created pages here!_
 
