@@ -1,6 +1,5 @@
 One of the more useful tools for use with gentoo is tmux.
-With gentoo, running updates can take a long time. <br>
-so being able to leave a console session running without the need to leave putty or a ssh client open can be handy
+With gentoo, running updates can take a long time. Being able to leave a console session running without the need to leave putty or a ssh client open can be handy
 
   * The ability to detach a session and leave something running, then come back to it / reattach later on
   * Vertical scroll of the window with the mouse wheel
