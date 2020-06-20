@@ -24,7 +24,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Set Up Dual Displays on your RPi4]]
 * [[Booting from a Hard Disk]]
 * [[Using tmux]]
-* [[Setting up wifi using nmcli]]
+* [[Setting up WIFI using nmcli]]
 
 _Link created pages here!_
 
