@@ -25,6 +25,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Booting from a Hard Disk]]
 * [[Using tmux]]
 * [[Setting up WIFI using nmcli]]
+* [[Setting up a simple Samba Share]]
 
 _Link created pages here!_
 
