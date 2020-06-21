@@ -77,7 +77,7 @@ In order to access the share from windows try typing in the following into windo
 
 ## Accessing the share from linux
 
-Lets say we want to mount from within linux
+Lets say we want to mount from within linux (a different linux box)
 ```
 mkdir -p /mnt/test
 mount.cifs //<server-name>/share /mnt/test -o guest
