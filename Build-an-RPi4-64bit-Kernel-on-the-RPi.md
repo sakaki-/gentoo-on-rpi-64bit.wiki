@@ -116,3 +116,38 @@ Finally reboot and check which kernel is in use
 ```
 uname -r
 ```
+
+## Dracut
+
+I've found Dracut to be a little easier to use than genkernel for generating a initramfs file
+
+  * https://wiki.gentoo.org/wiki/Dracut
+
+```
+# install dracut
+emerge dracut
+```
+
+```
+# lets enable gzip compression
+# add the following to a file such as /etc/dracut.conf.d/user
+
+compress="gzip"
+
+
+```
+# run dracut
+dracut
+```
+
+At this point we should have a file within our /boot directory <br>
+something like /boot/initramfs-5.4.47-v8-p4-bis-gbd1.img <br>
+By default gzip compression will be used inside the cpio image
+
+Lets add that to the **config.txt** file
+```
+initramfs initramfs-5.4.47-v8-p4-bis-gbd1.img followkernel
+```
+
+One of the advantages to an initramfs image is an emergency shell that can be used in the event something goes wrong.
+Although it may be eaiser to just switch to the OS on the SD card in the event this happens.
