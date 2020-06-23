@@ -117,9 +117,9 @@ Finally reboot and check which kernel is in use
 uname -r
 ```
 
-## Dracut
+## Creating an initrams with dracut
 
-I've found Dracut to be a little easier to use than genkernel for generating a initramfs file
+I've found dracut to be a little easier to use than genkernel for generating a initramfs file
 
   * https://wiki.gentoo.org/wiki/Dracut
 
@@ -131,9 +131,8 @@ emerge dracut
 ```
 # lets enable gzip compression
 # add the following to a file such as /etc/dracut.conf.d/user
-
 compress="gzip"
-
+```
 
 ```
 # run dracut
