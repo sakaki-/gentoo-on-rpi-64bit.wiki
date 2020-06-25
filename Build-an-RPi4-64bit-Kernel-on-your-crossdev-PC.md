@@ -8,13 +8,13 @@ This guide assumes that you have already set up `crossdev` on your PC (and then 
 
 ## Building an RPi4-Compatible 64-bit Kernel
 
-First, we need to download some kernel sources. The official Raspberry Pi Linux kernel tree (which may be found [here](https://github.com/raspberrypi/linux)) now contains support for `arm64` kernels. Decide which kernel version branch you want to build by browsing on GitHub, and then download a shallow copy of this to your PC (users with sufficient bandwidth and disk space may of course clone the entire tree, and then choose the desired branch locally, but the following approach is much faster). I recommend using _at least_ version `rpi-4.19.y` to get the most up-to-date changes; in the below, I'll assume you want to use version `rpi-4.19.y` (the same as in the current image; modify the instructions given for your desired branch, of course).
+First, we need to download some kernel sources. The official Raspberry Pi Linux kernel tree (which may be found [here](https://github.com/raspberrypi/linux)) now contains support for `arm64` kernels. Decide which kernel version branch you want to build by browsing on GitHub, and then download a shallow copy of this to your PC (users with sufficient bandwidth and disk space may of course clone the entire tree, and then choose the desired branch locally, but the following approach is much faster). I recommend using _at least_ version `rpi-5.4.y` to get the most up-to-date changes; in the below, I'll assume you want to use version `rpi-5.4.y` (the same as in the current image; modify the instructions given for your desired branch, of course).
 
 Working logged in as your regular user, _not_ root (for security), issue:
 ```console
 user@gentoo_pc ~ $ mkdir -pv kbuild && cd kbuild
 user@gentoo_pc kbuild $ rm -rf linux
-user@gentoo_pc kbuild $ git clone --depth 1 https://github.com/raspberrypi/linux.git -b rpi-4.19.y
+user@gentoo_pc kbuild $ git clone --depth 1 https://github.com/raspberrypi/linux.git -b rpi-5.4.y
 ```
 This may take some time to complete, depending on the speed of your network connection.
 
