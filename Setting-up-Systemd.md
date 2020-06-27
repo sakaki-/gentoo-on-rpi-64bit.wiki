@@ -101,9 +101,8 @@ dracut --force
 
 ### Re-emerge network manager
 
-For some reason we need to re-install network manager
-When I first tried the above I ended up with no network
-so had to do a "dhcpcd eth0" just to get some basic network working just to re-install it
+For some reason we need to re-install network manager. <br>
+When I first tried the above I ended up with no network so had to do a "dhcpcd eth0" just to get some basic network working just to re-install it
 ```
 net-misc/networkmanager
 ```
