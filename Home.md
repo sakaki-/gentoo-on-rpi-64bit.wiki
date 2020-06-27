@@ -27,6 +27,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Setting up WIFI using nmcli]]
 * [[Setting up a simple Samba Share]]
 * [[Build an RPi4 64bit Kernel on the RPi]]
+* [[Setting up Systemd]]
 
 _Link created pages here!_
 
