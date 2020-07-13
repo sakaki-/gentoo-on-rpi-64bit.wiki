@@ -5,8 +5,6 @@ I'm not sure if an initramfs is needed for systemd but I'd recommend on reading 
 
 ## Outstanding items
 
-  * The custom openrc ebuild for gentoo-on-rpi-64bit needs a patch for gcc10 to allow it to be rebuilt (this is needed below when rebuilding openrc without netifrc to avoid blockages)
-  * The rpi-64bit-meta ebuilds need patching to not depend on eudev when using systemd
   * Certain rpi related init scripts such as from rpi3-ethfix (genpi64-overlay) don't yet support systemd
   * xdm is not currently working, currently I'm missing /dev/fb0, this could be related to the init scripts that need patching, or additional modules need to be specified to be loaded on bootup
   * need to investigate the use of timedatectl for ntp time
