@@ -1,7 +1,7 @@
 Note currently this setup is very experimental and a work in progress.
 
-Note as part of this I'm using an initramfs generated from dracut and a custom kernel with some additional options. <br>
-I'm not sure if an initramfs is needed for systemd but I'd recommend on reading up on building your own kernel and generating an initramfs first.
+One of the things systemd relies on for a clean unmount of the rootfs is the use of a initrd file.
+I'd recommend setting one of these up first using dracut before going any further.
 
 ## Outstanding items
 
@@ -74,9 +74,8 @@ Check for any conflicts
 emerge -p -avDN @world
 ```
 
-TODO I had to remove the meta for rpi-64bit and docker
+In my case I had to temporarily remove docker, during the switchover then re-install afterwards.
 ```
-emerge -C rpi-64bit-meta
 emerge -C app-emulation/docker
 ```
 
