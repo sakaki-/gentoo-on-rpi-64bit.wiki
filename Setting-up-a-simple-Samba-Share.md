@@ -29,17 +29,30 @@ chown -R demouser /mnt/vol2/share
 chgrp -R demouser /mnt/vol2/share
 ```
 
+Add a password for `demouser`:
+
+```
+smbpasswd -a demouser
+```
+
 Next lets change some settings
 ```
 # Default workgroup used by most windows installs
-   workgroup = WORKGROUP
+workgroup = WORKGROUP
+# Our server identity
+server string = pi64 server
+netbios name = PI64
 # Lets add all interfaces
-   interfaces = wlan0 lo eth0
+interfaces = wlan0 lo eth0
 # Lets add in our local subnet (this will vary based on your internal network in use)
 # The 127. is for local loopback on 127.0.0.1
-   hosts allow = 192.168.1. 127.
+hosts allow = 192.168.1. 127.
 # Deny everything else
-   hosts deny = 0.0.0.0/0
+hosts deny = 0.0.0.0/0
+
+# Misc
+wins support = Yes
+passdb backend = smbpasswd
 
 # This compares the user trying to access the share to the samba database
 # if no match is found then map to the guest user account, this allows for shares with no logons
@@ -115,7 +128,7 @@ pi64 ~ # chown root:adm /var/lib/samba/usershares
 pi64 ~ # chmod 1770 /var/lib/samba/usershares
 ```
 
-Add the following (adapt as appropriate) to the `[global]` section of `/etc/samba/smb.conf`:
+Add the following (adapt as appropriate) to the `[global]` section of `/etc/samba/smb.conf` (replacing the current `security = user` line):
 
 ```
 ####### Authentication #######
