@@ -149,4 +149,14 @@ initramfs initramfs-5.4.47-v8-p4-bis-gbd1.img followkernel
 ```
 
 One of the advantages to an initramfs image is an emergency shell that can be used in the event something goes wrong.
-Although it may be eaiser to just switch to the OS on the SD card in the event this happens.
+Although it may be easier to just switch to the OS on the SD card in the event this happens.
+
+Note to run dracut and overwrite an existing initramfs file already present
+```
+dracut --force
+```
+
+To generate an initramfs for a kernel version which is not currently running (one you may have just built)
+```
+dracut --kver 5.4.65-v8-p4-bis
+```
