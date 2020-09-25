@@ -74,9 +74,11 @@ docker run --rm hello-world
 One of the best Gui's for docker is Portainer which is a web base UI for managing docker containers. <br>
 In order to install it we need to deploy it as a docker container to the server.
 ```
-docker run -d -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock -v /opt/portainer:/data portainer/portainer
+docker volume create portainer_data
+docker run -d -p 8000:8000 -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
 ```
 
+Note the above is for the newer version2. <br>
 We should now be able to access the UI via the web on port 9000
 
   * http://DOCKER_HOST:9000
