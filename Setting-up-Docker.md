@@ -1,5 +1,3 @@
-# Setting up Docker
-
 This is just a quick run through on setting up docker and a Gui on the rpi under gentoo
 
   * https://wiki.gentoo.org/wiki/Docker
