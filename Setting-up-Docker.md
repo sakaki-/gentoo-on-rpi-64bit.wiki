@@ -35,6 +35,22 @@ As an example
   * CONFIG_NF_NAT_IPV4 has moved to CONFIG_IP_NF_NAT
   * CONFIG_NF_NAT_NEEDED has moved to CONFIG_NF_NAT
 
+
+### Kernel Config Options
+
+  * **CONFIG_MEMCG_SWAP** - General Setup -> Control Group support -> Swap controller
+  * **CONFIG_MEMCG_SWAP_ENABLED** - General Setup -> Control Group support -> Swap controller enabled by default
+  * **CONFIG_CGROUP_PERF** - General Setup -> Control Group support -> Perf controller
+  * **CONFIG_CFS_BANDWIDTH** - General Setup -> Control Group support -> CPU Controller -> CPU Bandwidth provisioning for FAIR_GROUP_SCHED
+  * **CONFIG_RT_GROUP_SCHED** - General Setup -> Control Group support -> CPU Controller -> Group scheduling for SCHED_RR/FIFO
+
+Not included within the kernel
+
+  * **CONFIG_AUFS_FS** - This can be ignored as it was used for docker 18.06 and older, overlay2 is now preffered which is built into the kernel
+  * **ZFS** - This isn't included with the linux kernel by default due to it being licenced under the CDDL licence
+
+
+
 ## Docker Configuration
 
 To show information about docker
