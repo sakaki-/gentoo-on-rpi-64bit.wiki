@@ -7,6 +7,7 @@ This is just a quick run through on setting up docker and a Gui on the rpi under
 First to install docker from the command line as root
 ```
 emerge app-emulation/docker
+emerge app-emulation/docker-compose
 ```
 
 Next to start it up (assuming we're using openrc)
