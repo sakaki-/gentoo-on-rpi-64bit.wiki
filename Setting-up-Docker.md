@@ -31,11 +31,6 @@ There is a script that can be used to check if the correct options are switched 
 However something to be aware of is that with newer kernel's they sometimes change the config option names. <br>
 So you may get a False Positive on a missing configuration entry.
 
-As an example
-  * CONFIG_NF_NAT_IPV4 has moved to CONFIG_IP_NF_NAT
-  * CONFIG_NF_NAT_NEEDED has moved to CONFIG_NF_NAT
-
-
 ### Kernel Config Options
 
   * **CONFIG_MEMCG_SWAP** - General Setup -> Control Group support -> Swap controller
@@ -43,6 +38,11 @@ As an example
   * **CONFIG_CGROUP_PERF** - General Setup -> Control Group support -> Perf controller
   * **CONFIG_CFS_BANDWIDTH** - General Setup -> Control Group support -> CPU Controller -> CPU Bandwidth provisioning for FAIR_GROUP_SCHED
   * **CONFIG_RT_GROUP_SCHED** - General Setup -> Control Group support -> CPU Controller -> Group scheduling for SCHED_RR/FIFO
+
+These were renamed in the latest kernel so isn't picked up by the docker script
+
+  * **CONFIG_NF_NAT_IPV4** has moved to **CONFIG_IP_NF_NAT**
+  * **CONFIG_NF_NAT_NEEDED** has moved to **CONFIG_NF_NAT**
 
 Not included within the kernel
 
