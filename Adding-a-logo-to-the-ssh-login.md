@@ -4,6 +4,8 @@ One of the tricks we can do is display a graphic when logging onto the server vi
 The first step is to take an image / picture and convert it into coloured ascii
 
   * https://roborg.github.io/MOTD/
+  * http://www.network-science.de/ascii/
+  * https://asciiart.club/
 
 # Save to Profile
 
@@ -16,8 +18,19 @@ Instead we need to create a script that will run when a user logs on to show the
 #!/bin/bash
 
 echo -e "
-Hi Welcome to your new server
-<image text here copied from above>
+
+echo -e "
+
+\033[0;31m
+ ____        _  __   _  _        _
+|  _ \ _ __ (_)/ /_ | || |      / \   _ __  _ __  ___  ___ _ ____   __
+| |_) | '_ \| | '_ \| || |_    / _ \ | '_ \| '_ \/ __|/ _ \ '__\ \ / /
+|  _ <| |_) | | (_) |__   _|  / ___ \| |_) | |_) \__ \  __/ |   \ V /
+|_| \_\ .__/|_|\___/   |_|   /_/   \_\ .__/| .__/|___/\___|_|    \_/
+      |_|                            |_|   |_|
+
+\033[0m
+
 "
 ```
 
