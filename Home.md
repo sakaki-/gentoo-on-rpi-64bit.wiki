@@ -24,6 +24,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Set Up Dual Displays on your RPi4]]
 * [[Booting from a Hard Disk]]
 * [[Using tmux]]
+* [[Adding a logo to the ssh login]]
 * [[Setting up WIFI using nmcli]]
 * [[Setting up a simple Samba Share]]
 * [[Build an RPi4 64bit Kernel on the RPi]]
