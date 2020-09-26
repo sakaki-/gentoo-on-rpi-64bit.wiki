@@ -36,6 +36,8 @@ So you may get a False Positive on a missing configuration entry.
   * **CONFIG_CGROUP_PERF** - General Setup -> Control Group support -> Perf controller
   * **CONFIG_CFS_BANDWIDTH** - General Setup -> Control Group support -> CPU Controller -> CPU Bandwidth provisioning for FAIR_GROUP_SCHED
   * **CONFIG_RT_GROUP_SCHED** - General Setup -> Control Group support -> CPU Controller -> Group scheduling for SCHED_RR/FIFO
+  * **CONFIG_HUGETLBFS** - File systems -> Pseudo filesystems -> HugeTLB file system support
+  * **CONFIG_CGROUP_HUGETLB** -> General Seup -> Control Group support -> HugeTLB controller
 
 ### Renamed in newer kernels
 
