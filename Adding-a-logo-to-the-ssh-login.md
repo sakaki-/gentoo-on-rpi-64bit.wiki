@@ -16,11 +16,7 @@ Instead we need to create a script that will run when a user logs on to show the
 **login_logo.sh**
 ```
 #!/bin/bash
-
 echo -e "
-
-echo -e "
-
 \033[0;31m
  ____        _  __   _  _        _
 |  _ \ _ __ (_)/ /_ | || |      / \   _ __  _ __  ___  ___ _ ____   __
@@ -30,7 +26,6 @@ echo -e "
       |_|                            |_|   |_|
 
 \033[0m
-
 "
 ```
 
