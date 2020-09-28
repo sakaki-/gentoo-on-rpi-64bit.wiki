@@ -66,7 +66,7 @@ These were renamed in the latest kernel so isn't picked up by the docker script
 
 # Docker Configuration
 
-For the docker daemon configuration I've found it's best to first create a new file of /etc/docker/daemon.json
+For the docker daemon configuration I've found it's best to first create a new file of **/etc/docker/daemon.json**
 ```
 {
  "data-root": "/mnt/vol2/var/docker",
