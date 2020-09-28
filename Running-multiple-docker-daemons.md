@@ -1,5 +1,3 @@
-# Setting up a 2nd Docker daemon
-
 This is a list of details on how to run multiple docker daemons on a single host under gentoo. <br>
 I found this useful from a point of view of running one daemon for development (default) and the other for production (-prod).
 
@@ -10,7 +8,7 @@ So two separate isolated docker daemons, one that might contain a wiki or gitea 
   * https://stackoverflow.com/questions/32334167/is-it-possible-to-start-multiple-docker-daemons-on-the-same-machine
 
 
-## Bridge Setup
+# Bridge Setup
 
 Normally by default docker will setup it's own network bridge called **docker0** on the system and use that. <br>
 Since we're using two docker daemons at the same time I've found it's better instead to set these up manually via gentoo's networking setup. <br>
@@ -60,7 +58,7 @@ ifconfig -a
 brctl show
 ```
 
-## Docker Config Setup
+# Docker Config Setup
 
 Next we want to setup a second init script for docker-prod (production)
 ``` sh
@@ -74,7 +72,7 @@ cd /etc/conf.d/
 cp docker docker-prod
 ```
 
-### conf.d files
+## conf.d files
 
 For **/etc/conf.d/docker** we should be able to leave this as is assuming it's already been setup to look at **/etc/docker/daemon.json**
 
@@ -95,7 +93,7 @@ For this second docker daemon we are changing a few settings so that they don't 
   * exec root -> /var/run/docker-prod (this is where docker stores it's temporary exec files)
   * config file -> /etc/docker/daemon-prod.json (used for additional settings)
 
-### /etc/docker/ daemon config files
+## /etc/docker/ daemon config files
 
 First lets edit **/etc/docker/daemon.json** which should be setup as the default docker config. <br>
 Here we're adding a bridge setting to tell it to use a specific bridge interface that's already been setup
@@ -126,7 +124,7 @@ This contains a different network subnet and different bridge interface (these n
 
 
 
-## Start docker / Setup Portainer
+# Start docker / Setup Portainer
 
 Next lets start both dockers up
 ``` sh
