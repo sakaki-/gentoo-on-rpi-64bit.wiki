@@ -66,24 +66,31 @@ These were renamed in the latest kernel so isn't picked up by the docker script
 
 # Docker Configuration
 
+For the docker daemon configuration I've found it's best to first create a new file of /etc/docker/daemon.json
+```
+{
+ "data-root": "/mnt/vol2/var/docker",
+ "default-address-pools":
+ [
+  {"base":"10.100.0.0/16","size":24}
+ ]
+}
+```
+
+The data-root represents where we are storing the data for docker images / containers etc. <br>
+The default-address-pools is the range of IP address's to use inside the docker containers.
+
+In order for this configuration file to be used, edit the **/etc/conf.d/docker** file and set the following.
+```
+DOCKER_OPTS="--config-file /etc/docker/daemon.json"
+```
+
 To show information about docker
 ```
 docker info
 ```
 
-To edit / change the docker configuration <br>
-in this example I'm changing the data root where the images etc are stored
-```
-# Edit the docker config File
-vi /etc/conf.d/docker
-```
-
-Change the data root
-```
-DOCKER_OPTS="--data-root /mnt/vol2/var/docker"
-```
-
-Restart docker
+To restart docker
 ```
 /etc/init.d/docker restart
 ```
