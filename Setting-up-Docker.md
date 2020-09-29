@@ -135,3 +135,8 @@ docker ps --all
 # To start a container
 docker start [containerid]
 ```
+
+To use docker as a non root user
+```
+usermod -aG docker username
+```
