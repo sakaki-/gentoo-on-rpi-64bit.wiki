@@ -23,6 +23,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Install Flatpak Applications on your RPi]]
 * [[Set Up Dual Displays on your RPi4]]
 * [[Booting from a Hard Disk]]
+  * [[Tweaking Hard Disk settings]]
 * [[Using tmux]]
 * [[Adding a logo to the ssh login]]
 * [[Setting up WIFI using nmcli]]
