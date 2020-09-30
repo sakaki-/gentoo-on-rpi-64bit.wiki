@@ -18,6 +18,11 @@ To use docker as a non root user
 usermod -aG docker username
 ```
 
+To debug or view what's going on within the docker server daemon
+```
+docker events
+```
+
 
 ## Ubuntu Example
 
