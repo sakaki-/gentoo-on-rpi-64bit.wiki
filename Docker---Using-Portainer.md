@@ -11,7 +11,7 @@ The following menu entries provide a simple overview of the Host and list of Eve
 
   * Endpoints <br>
     Each endpoint can be thought of as a connection to a docker server. <br>
-    Typically in a small setup there will just be a local endpoint for the local docker server
+    Typically in a small setup there will just be a local endpoint for the local docker server daemon
 
   * Registries <br>
     Each registry is a list of available images that can be deployed as a container. <br>
@@ -22,7 +22,8 @@ The following menu entries provide a simple overview of the Host and list of Eve
   * Volumes <br>
     these are typically directories on the disk which are used for data storage outside of the container. <br>
     The idea is to keep data out of the container, such as database content. <br>
-    A volume can be shared between multiple containers.
+    A volume can be shared between multiple containers. <br>
+    If you destroy a container and bring it back up again (as part of an upgrade) the volume will keep the data secure outside of the container.
 
   * Containers <br>
     A container can be thought of as similar to a virtual machine. <br>
@@ -32,7 +33,6 @@ The following menu entries provide a simple overview of the Host and list of Eve
 
   * Networks <br>
     This can be used to alter or change the internal network used by Docker images. <br>
-    The default is the use of 172.17.0.0/16 as a subnet
 
   * Images <br>
     An image can be thought of as a template or image of data that can be deployed out as a container. <br>
@@ -42,7 +42,19 @@ The following menu entries provide a simple overview of the Host and list of Eve
 ## Deployment
 
 When it comes to deploying docker images things can get a little complicated. <br>
-Deploying a single image can be done easily enough, but you also have to provide all the settings needed / ports to be forwarded / where to store the data etc.
+
+Generally the first two main approaches are via
+
+  * The use of "docker run" at the command line
+  * The use of docker compose files such as docker-compose.yml
+
+The main advantage of docker compose files is that you can keep all the settings / ports to be forwarded etc within a single file, instead of having to remember lots of command line options.
+It's also possible to specify multiple containers to be created at the same time, such as a database and application to connect to the database as part of a "stack"
+
+TODO
+
+
+
 
 In order to deploy multiple images and settings all at the same time as a single job a thing called "docker compose" was invented. <br>
 With docker compose scripts (see Gitea as an example - https://docs.gitea.io/en-us/install-with-docker/) <br>
