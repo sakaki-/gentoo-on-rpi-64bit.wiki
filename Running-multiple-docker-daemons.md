@@ -7,60 +7,9 @@ So two separate isolated docker daemons, one that might contain a wiki or gitea 
   * https://www.jujens.eu/posts/en/2018/Feb/25/multiple-docker/
   * https://stackoverflow.com/questions/32334167/is-it-possible-to-start-multiple-docker-daemons-on-the-same-machine
 
-
-# Bridge Setup
-
-Normally by default docker will setup it's own network bridge called **docker0** on the system and use that. <br>
-Since we're using two docker daemons at the same time I've found it's better instead to set these up manually via gentoo's networking setup. <br>
-To avoid both daemons trying to use the same bridge name at the same time.
-
-  * https://wiki.gentoo.org/wiki/Network_bridge
-  * https://docs.docker.com/network/bridge/
-
-First lets setup the **/etc/conf.d/net** file (create one if it doesn't already exist)
-``` sh
-# Default docker for development
-bridge_dockerdevel=""
-config_dockerdevel="10.100.0.0 netmask 255.255.255.0"
-routes_dockerdevel="default via 0.0.0.0"
-bridge_forward_delay_dockerdevel=0
-bridge_hello_time_dockerdevel=1000
-
-# Isolated Docker production containers
-bridge_dockerprod=""
-config_dockerprod="10.101.0.0 netmask 255.255.255.0"
-routes_dockerprod="default via 0.0.0.0"
-bridge_forward_delay_dockerprod=0
-bridge_hello_time_dockerprod=1000
-```
-
-Next let's create some symbolic links and start the bridges up.
-``` sh
-# Symbolic links for the network bridges
-ln -s /etc/init.d/net.lo /etc/init.d/net.dockerdevel
-ln -s /etc/init.d/net.lo /etc/init.d/net.dockerprod
-
-# Add to default run level
-rc-update add net.dockerdevel default
-rc-update add net.dockerprod default
-
-# Startup
-/etc/init.d/net.dockerprod start
-/etc/init.d/net.dockerdevel start
-```
-
-Important note, when setting this up don't use docker0 / net.docker0 as an interface name. <br>
-This can lead to docker destroying / taking down the interface on stopping the service for some reason.
-
-We can see if the setup is active via
-``` sh
-ifconfig -a
-brctl show
-```
-
 # Docker Config Setup
 
-Next we want to setup a second init script for docker-prod (production)
+First we want to setup a second init script for docker-prod (production)
 ``` sh
 cd /etc/init.d/
 ln -s /etc/init.d/docker /etc/init.d/docker-prod
@@ -95,26 +44,16 @@ For this second docker daemon we are changing a few settings so that they don't 
 
 ## /etc/docker/ daemon config files
 
-First lets edit **/etc/docker/daemon.json** which should be setup as the default docker config. <br>
-Here we're adding a bridge setting to tell it to use a specific bridge interface that's already been setup
-```json
-{
- "data-root": "/mnt/vol2/var/docker",
- "bridge": "dockerdevel",
- "default-address-pools":
- [
-  {"base":"10.100.0.0/16","size":24}
- ]
-}
-```
-
-
 Next lets create a new **/etc/docker/daemon-prod.json** file <br>
-This contains a different network subnet and different bridge interface (these needs to be different)
+This contains a different network default subnet range for creating new networks than the first docker daemon.
+
+We also set bridge to none for the default bridge. <br>
+This avoids any conflicts with two docker daemons both trying to use the docker0 name for the bridge at the same time. <br>
+Also I've discovered it's better to use a user defined network anyway for other reasons.
 ```json
 {
  "data-root": "/mnt/vol2/var/docker-prod",
- "bridge": "dockerprod",
+ "bridge": "none",
  "default-address-pools":
  [
   {"base":"10.101.0.0/16","size":24}
@@ -122,18 +61,14 @@ This contains a different network subnet and different bridge interface (these n
 }
 ```
 
-
-
 # Start docker / Setup Portainer
 
-Next lets start both dockers up
+Next lets start the new docker instance up
 ``` sh
 # Startup
-/etc/init.d/docker start
 /etc/init.d/docker-prod start
 
 # Add to default run level
-rc-update add docker default
 rc-update add docker-prod default
 ```
 
@@ -142,10 +77,21 @@ For docker-prod we now just need to use the following option whenever we want to
 -H unix:///var/run/docker-prod.sock
 ```
 
+Lets create a new default network for it
+```
+docker network create --driver=bridge --subnet=10.101.0.0/24 --gateway=10.101.0.1 defnet-prod \
+-o "com.docker.network.bridge.enable_ip_masquerade"="true" \
+-o "com.docker.network.bridge.enable_icc"="true" \
+-o "com.docker.network.bridge.host_binding_ipv4"="0.0.0.0" \
+-o "com.docker.network.driver.mtu"="1500"
+```
+
 So to setup portainer on it
 ``` sh
 docker -H unix:///var/run/docker-prod.sock volume create portainer_data
-docker -H unix:///var/run/docker-prod.sock run -d -p 8001:8000 -p 9001:9000 --name=portainer --restart=always -v /var/run/docker-prod.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
+docker -H unix:///var/run/docker-prod.sock run -d -p 8001:8000 -p 9001:9000 \
+  --name=portainer --restart=always --network=defnet-prod \
+  -v /var/run/docker-prod.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
 ```
 
 Note 
