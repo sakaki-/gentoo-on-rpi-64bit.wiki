@@ -7,7 +7,7 @@ So two separate isolated docker daemons, one that might contain a wiki or gitea 
   * https://www.jujens.eu/posts/en/2018/Feb/25/multiple-docker/
   * https://stackoverflow.com/questions/32334167/is-it-possible-to-start-multiple-docker-daemons-on-the-same-machine
 
-# Docker Config Setup
+## Docker Config Setup
 
 First we want to setup a second init script for docker-prod (production)
 ``` sh
@@ -21,7 +21,7 @@ cd /etc/conf.d/
 cp docker docker-prod
 ```
 
-## conf.d files
+### conf.d files
 
 For **/etc/conf.d/docker** we should be able to leave this as is assuming it's already been setup to look at **/etc/docker/daemon.json**
 
@@ -42,7 +42,7 @@ For this second docker daemon we are changing a few settings so that they don't 
   * exec root -> /var/run/docker-prod (this is where docker stores it's temporary exec files)
   * config file -> /etc/docker/daemon-prod.json (used for additional settings)
 
-## /etc/docker/ daemon config files
+### /etc/docker/ daemon config files
 
 Next lets create a new **/etc/docker/daemon-prod.json** file <br>
 This contains a different network default subnet range for creating new networks than the first docker daemon.
@@ -61,7 +61,7 @@ Also I've discovered it's better to use a user defined network anyway for other 
 }
 ```
 
-# Start docker / Setup Portainer
+## Start docker / Setup Portainer
 
 Next lets start the new docker instance up
 ``` sh
