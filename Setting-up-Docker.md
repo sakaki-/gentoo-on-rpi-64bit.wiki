@@ -66,10 +66,13 @@ These were renamed in the latest kernel so isn't picked up by the docker script
 
 # Docker Configuration
 
+## Daemon Configuration
+
 For the docker daemon configuration I've found it's best to first create a new file of **/etc/docker/daemon.json**
 ```
 {
  "data-root": "/mnt/vol2/var/docker",
+ "bridge": "none",
  "default-address-pools":
  [
   {"base":"10.100.0.0/16","size":24}
@@ -77,22 +80,45 @@ For the docker daemon configuration I've found it's best to first create a new f
 }
 ```
 
-The data-root represents where we are storing the data for docker images / containers etc. <br>
-The default-address-pools is the range of IP address's to use inside the docker containers.
+  * The data-root represents where we are storing the data for docker images / containers etc.
+  * The "bridge": "none" line disables the default network bridge (I'll get to why below)
+  * The default-address-pools is the range of IP subnets to use when creating new networks and a subnet is not specified.
 
 In order for this configuration file to be used, edit the **/etc/conf.d/docker** file and set the following.
 ```
 DOCKER_OPTS="--config-file /etc/docker/daemon.json"
 ```
 
-To show information about docker
-```
-docker info
-```
-
 To restart docker
 ```
 /etc/init.d/docker restart
+```
+
+## Network Configuration
+
+I've found it's better to disable the default network bridge with docker and to just create a user defined one instead.
+There's a few different reasons for doing this
+
+  * The default bridge is now considered legacy
+  * By default the default docker bridge will try to use docker0 as the bridge name. <br>
+    this will conflict if you try to run multiple docker daemons at the same time. <br>
+    the user created networks on the other hand tend to take on a unique name of something like br-1e31d1f1a2ec for the bridge name.
+  * You get the added bonus of dns resolution between containers on a user network, which avoids the need for ip address's if you're not using stacks.
+
+To create a new user network that we can use similar to the old default bridge we turned off.
+```
+docker network create --driver=bridge --subnet=10.100.0.0/24 --gateway=10.100.0.1 defnet \
+-o "com.docker.network.bridge.enable_ip_masquerade"="true" \
+-o "com.docker.network.bridge.enable_icc"="true" \
+-o "com.docker.network.bridge.host_binding_ipv4"="0.0.0.0" \
+-o "com.docker.network.driver.mtu"="1500"
+```
+
+## Basic Test
+
+To show information about docker
+```
+docker info
 ```
 
 To do a basic test to check we can deploy a docker image
