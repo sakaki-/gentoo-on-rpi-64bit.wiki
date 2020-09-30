@@ -114,6 +114,8 @@ docker network create --driver=bridge --subnet=10.100.0.0/24 --gateway=10.100.0.
 -o "com.docker.network.driver.mtu"="1500"
 ```
 
+The only downside is that you need to make sure you use --network=defnet when setting up new containers.
+
 ## Basic Test
 
 To show information about docker
@@ -137,7 +139,7 @@ One of the best Gui's for docker is Portainer which is a web base UI for managin
 In order to install it we need to deploy it as a docker container to the server.
 ```
 docker volume create portainer_data
-docker run -d -p 8000:8000 -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
+docker run -d -p 8000:8000 -p 9000:9000 --name=portainer --network=defnet --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
 ```
 
 Note the above is for the newer version2. <br>
