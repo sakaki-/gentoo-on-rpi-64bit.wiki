@@ -149,22 +149,3 @@ We should now be able to access the UI via the web on port 9000
 
 It should prompt for the creation of a new admin user, so set one up. <br>
 And when asked click on the **Local / Continue** option for which docker server to manage
-
-# Docker Commands
-
-  * https://phoenixnap.com/kb/how-to-list-start-stop-docker-containers
-
-Some basic commands include
-```
-# To list running containers
-docker ps
-# To list containers both started / stopped
-docker ps --all
-# To start a container
-docker start [containerid]
-```
-
-To use docker as a non root user
-```
-usermod -aG docker username
-```
