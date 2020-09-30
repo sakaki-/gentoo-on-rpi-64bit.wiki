@@ -36,11 +36,16 @@ DOCKER_OPTS="--host unix:///var/run/docker-prod.sock --exec-root /var/run/docker
 For this second docker daemon we are changing a few settings so that they don't overlap with the default docker
 
   * log file -> /var/log/docker-prod.log
-  * pid file -> /run/docker-prod.pid (used to track the process id)
-  * data root -> /mnt/vol2/var/docker-prod (used for storing containers / images)
-  * host socket -> unix:///var/run/docker-prod.sock (this allows us to connect to it from the cli using a different socket)
-  * exec root -> /var/run/docker-prod (this is where docker stores it's temporary exec files)
-  * config file -> /etc/docker/daemon-prod.json (used for additional settings)
+  * pid file -> /run/docker-prod.pid <br>
+    used to track the process id
+  * data root -> /mnt/vol2/var/docker-prod <br>
+    used for storing containers / images
+  * host socket -> unix:///var/run/docker-prod.sock <br>
+    this allows us to connect to it from the cli using a different socket
+  * exec root -> /var/run/docker-prod <br>
+    this is where docker stores it's temporary exec files
+  * config file -> /etc/docker/daemon-prod.json <br>
+    used for additional settings
 
 ### /etc/docker/ daemon config files
 
