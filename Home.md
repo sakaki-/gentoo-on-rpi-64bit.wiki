@@ -33,7 +33,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Setting up Docker]]
   * [[Using Docker Portainer]]
   * [[Docker - Basic Commands Example]]
-  * [[Running multiple docker daemons]]
+  * [[Docker - Running multiple daemons]]
 
 _Link created pages here!_
 
