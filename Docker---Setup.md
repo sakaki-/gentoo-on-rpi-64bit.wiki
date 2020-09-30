@@ -124,7 +124,8 @@ docker network create --driver=bridge --subnet=10.100.0.0/24 --gateway=10.100.0.
 -o "com.docker.network.driver.mtu"="1500"
 ```
 
-The only downside is that you need to make sure you use --network=defnet when setting up new containers.
+The only downside is that you need to make sure you use --network=defnet when setting up new containers. <br>
+For inbuilt docker dns see "docker embedded dns" on google.
 
 ## Basic Test
 
