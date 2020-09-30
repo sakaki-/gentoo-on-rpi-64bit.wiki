@@ -36,7 +36,8 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=test
     networks:
-      - defnet
+      defnet:
+        ipv4_address: 10.100.0.100
     restart: always
     volumes:
       - mariadb-live:/var/lib/mysql
@@ -45,6 +46,10 @@ services:
 
 volumes:
   mariadb-live:
+
+networks:
+  defnet:
+    external: true
 ```
 
 The container_name directive forces the name of the container to a specific value. <br>
