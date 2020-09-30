@@ -32,33 +32,45 @@ So you may get a False Positive on a missing configuration entry.
 
 ### Kernel Config Options
 
-  * **CONFIG_MEMCG_SWAP** - General Setup -> Control Group support -> Swap controller
-  * **CONFIG_MEMCG_SWAP_ENABLED** - General Setup -> Control Group support -> Swap controller enabled by default
-  * **CONFIG_CGROUP_PERF** - General Setup -> Control Group support -> Perf controller
-  * **CONFIG_CFS_BANDWIDTH** - General Setup -> Control Group support -> CPU Controller -> CPU Bandwidth provisioning for FAIR_GROUP_SCHED
-  * **CONFIG_RT_GROUP_SCHED** - General Setup -> Control Group support -> CPU Controller -> Group scheduling for SCHED_RR/FIFO
-  * **CONFIG_HUGETLBFS** - File systems -> Pseudo filesystems -> HugeTLB file system support
-  * **CONFIG_CGROUP_HUGETLB** -> General Seup -> Control Group support -> HugeTLB controller
+  * **CONFIG_MEMCG_SWAP** <br>
+    General Setup -> Control Group support -> Swap controller
+  * **CONFIG_MEMCG_SWAP_ENABLED** <br>
+    General Setup -> Control Group support -> Swap controller enabled by default
+  * **CONFIG_CGROUP_PERF** <br>
+    General Setup -> Control Group support -> Perf controller
+  * **CONFIG_CFS_BANDWIDTH** <br>
+    General Setup -> Control Group support -> CPU Controller -> CPU Bandwidth provisioning for FAIR_GROUP_SCHED
+  * **CONFIG_RT_GROUP_SCHED** <br>
+    General Setup -> Control Group support -> CPU Controller -> Group scheduling for SCHED_RR/FIFO
+  * **CONFIG_HUGETLBFS** <br>
+    File systems -> Pseudo filesystems -> HugeTLB file system support
+  * **CONFIG_CGROUP_HUGETLB** <br>
+    General Setup -> Control Group support -> HugeTLB controller
 
 ### Renamed in newer kernels
 
 These were renamed in the latest kernel so isn't picked up by the docker script
 
-  * **CONFIG_NF_NAT_IPV4** has moved to **CONFIG_IP_NF_NAT**
-  * **CONFIG_NF_NAT_NEEDED** has moved to **CONFIG_NF_NAT**
+  * **CONFIG_NF_NAT_IPV4** <br>
+    has moved to **CONFIG_IP_NF_NAT**
+  * **CONFIG_NF_NAT_NEEDED** <br>
+    has moved to **CONFIG_NF_NAT**
 
 ### Depreciated Config Options
 
-  * CONFIG_INET_XFRM_MODE_TRANSPORT - I think this is IPsec transport mode which is depreciated in 5.4 kernels
-  * https://wiki.ubuntu.com/Kernel/Reference/IOSchedulers
-  * Non-multiqueue IO schedulers are not longer supported in linux 5.3 and onwards
-  * CONFIG_IOSCHED_CFQ
-  * CONFIG_CFQ_GROUP_IOSCHED
+  * CONFIG_INET_XFRM_MODE_TRANSPORT <br>
+    I think this is IPsec transport mode which is depreciated in 5.4 kernels <br>
+    https://wiki.ubuntu.com/Kernel/Reference/IOSchedulers
+  * Non-multiqueue IO schedulers are not longer supported in linux 5.3 and onwards <br>
+    CONFIG_IOSCHED_CFQ <br>
+    CONFIG_CFQ_GROUP_IOSCHED
 
 ### Not preset within the default kernel
 
-  * **CONFIG_AUFS_FS** - This can be ignored as it was used for docker 18.06 and older, overlay2 is now preffered which is built into the kernel
-  * **ZFS** - This isn't included with the linux kernel by default due to it being licenced under the CDDL licence
+  * **CONFIG_AUFS_FS** <br>
+    This can be ignored as it was used for docker 18.06 and older, overlay2 is now preffered which is built into the kernel
+  * **ZFS** <br>
+    This isn't included with the linux kernel by default due to it being licenced under the CDDL licence
 
 
 
