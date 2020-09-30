@@ -52,6 +52,7 @@ Within the new ubuntu shell we can now install some network tools for ping / tes
 apt update
 apt install iputils-ping
 apt install net-tools
+apt install dnsutils
 ```
 
 Lets try some network access
