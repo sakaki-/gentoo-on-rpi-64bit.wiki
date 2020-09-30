@@ -14,7 +14,7 @@ docker run -it -d --name=test1 --restart=always --network=defnet ubuntu:latest
 docker run -it -d --name=test2 --restart=always --network=defnet ubuntu:latest
 ```
 
-Now we can attach to the test1 container
+Now we can attach to the test1 container (this can also be done within portainer's web gui)
 ```
 # This lists the running docker containers
 docker ps
