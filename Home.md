@@ -31,7 +31,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Build an RPi4 64bit Kernel on the RPi]]
 * [[Setting up Systemd]]
 * [[Setting up Docker]]
-  * [[Using Docker Portainer]]
+  * [[Docker - Using Portainer]]
   * [[Docker - Basic Commands Example]]
   * [[Docker - Running multiple daemons]]
 
