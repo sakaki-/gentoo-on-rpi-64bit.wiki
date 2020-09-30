@@ -42,6 +42,9 @@ services:
       - mariadb-live:/var/lib/mysql
     ports:
       - 3306:3306
+
+volumes:
+  mariadb-live:
 ```
 
 The container_name directive forces the name of the container to a specific value. <br>
