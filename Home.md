@@ -32,6 +32,7 @@ Please feel free to modify existing content, or to add new pages of your own!
 * [[Setting up Systemd]]
 * [[Setting up Docker]]
   * [[Using Docker Portainer]]
+  * [[Docker - Basic Commands Example]]
   * [[Running multiple docker daemons]]
 
 _Link created pages here!_
